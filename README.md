@@ -7,7 +7,13 @@
 
 The Pickands constant
 
-$$\mathcal{H}_\alpha=\lim_{T\to\infty}\frac{1}{T}\,\mathrm{E}\Big[\sup_{0\le t\le T}e^{\sqrt{2}B_\alpha(t)-t^\alpha}\Big]$$
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/eq-pickands-def-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/eq-pickands-def-light.svg">
+    <img alt="Definition of the Pickands constant H_alpha" src="assets/eq-pickands-def-light.svg">
+  </picture>
+</p>
 
 is the leading coefficient in the tail of the maximum of a stationary Gaussian process, where $B_\alpha$ is a fractional Brownian motion with variance $|t|^\alpha$. Its exact value is known only at $\alpha=1$ ($\mathcal{H}_1=1$) and $\alpha=2$ ($\mathcal{H}_2=1/\sqrt{\pi}$). The [manuscript](paper/pickands-explicit-bounds.pdf) proves explicit, non-asymptotic lower and upper bounds at fixed $\alpha$, evaluated in outward-rounded interval arithmetic. This repository contains the [LaTeX source](paper/pickands-explicit-bounds.tex), the interval-arithmetic verification programs, and the scripts behind the tables and figures.
 
