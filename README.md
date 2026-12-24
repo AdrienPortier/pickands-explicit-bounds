@@ -11,7 +11,7 @@ The Pickands constant
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/eq-pickands-def-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/eq-pickands-def-light.svg">
-    <img alt="Definition of the Pickands constant H_alpha" src="assets/eq-pickands-def-light.svg">
+    <img alt="Definition of the Pickands constant" src="assets/eq-pickands-def-light.svg">
   </picture>
 </p>
 

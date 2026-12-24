@@ -13,7 +13,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,positioning}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
 \usepackage{hyperref}
 
 \definecolor{figBlue}{HTML}{004488}
@@ -75,6 +75,9 @@
   {\def\FrameCommand{{\color{black!60}\vrule width 1.2pt}\hspace{9pt}}%
    \MakeFramed{\advance\hsize-\width\FrameRestore}}
   {\endMakeFramed}
+\providecommand{\oointerval}[2]{\mathopen{]}#1,#2\mathclose{[}}
+\providecommand{\ocinterval}[2]{\mathopen{]}#1,#2\mathclose{]}}
+\providecommand{\cointerval}[2]{\mathopen{[}#1,#2\mathclose{[}}
 \begin{document}
 
 \maketitle
@@ -84,7 +87,7 @@ The Pickands constant $\cH_\alpha$, $0 < \alpha \le 2$, governs the leading tail
 
 For the upper bound, Young's inequality dominates the variogram of fractional Brownian motion by that of a Brownian motion plus an independent random slope. The Pickands constant of this comparator reduces to an exponential functional of Brownian motion with parabolic drift, for which we derive both exact Airy-function representations and special-function-free tangent upper bounds. As $\alpha \uparrow 2$, the resulting upper bound captures the exact logarithmic correction of $\cH_\alpha$ with an explicit linear-order coefficient. For the lower bound, a one-sided telescoping identity on a grid expresses the discrete Pickands constant in terms of expected record increments; applying Hunter--Worsley inequalities of orders one and two yields finite sums of Gaussian probabilities in dimension at most three together with an explicit tail bound. A second lower bound, constructed via Slepian comparison with a time-changed Brownian motion plus a capped random slope, recovers both exact endpoints $\alpha = 1$ and $\alpha = 2$.
 
-Evaluating the bounds in interval arithmetic proves that $\cH_\alpha > 1/\Gamma(1/\alpha)$ at explicit exponents down to $\alpha = 1.8865$, rigorously refuting a classical conjecture at those points. We also establish improved upper bounds for $\alpha \in (0, 1]$, a constructive deterministic scheme approximating $\cH_\alpha$ to arbitrary accuracy, and direct consequences for Gaussian tail asymptotics and Piterbarg constants.
+Evaluating the bounds in interval arithmetic proves that $\cH_\alpha > 1/\Gamma(1/\alpha)$ at explicit exponents down to $\alpha = 1.8865$, rigorously refuting a classical conjecture at those points. We also establish improved upper bounds for $\alpha \in \ocinterval{0}{1}$, a constructive deterministic scheme approximating $\cH_\alpha$ to arbitrary accuracy, and direct consequences for Gaussian tail asymptotics and Piterbarg constants.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Pickands constant, fractional Brownian motion, Slepian comparison, Brownian motion with parabolic drift, Airy functions, Hunter--Worsley inequality, Wills functional.
@@ -95,7 +98,7 @@ Evaluating the bounds in interval arithmetic proves that $\cH_\alpha > 1/\Gamma(
 
 \subsection{The Pickands constants}\label{subsec:definitions}
 
-Let $B_\alpha = (B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with Hurst index $H = \alpha/2 \in (0, 1]$, that is, a centered continuous Gaussian process with $B_\alpha(0) = 0$ and covariance function
+Let $B_\alpha = (B_\alpha(t))_{t \in \R}$ be a two-sided standard fractional Brownian motion with Hurst index $H = \alpha/2 \in \ocinterval{0}{1}$, that is, a centered continuous Gaussian process with $B_\alpha(0) = 0$ and covariance function
 \begin{equation}\label{eq:fbm-cov}
 \Cov\bigl(B_\alpha(s), B_\alpha(t)\bigr) = \frac{1}{2}\bigl(|s|^\alpha + |t|^\alpha - |t - s|^\alpha\bigr), \qquad s, t \in \R,
 \end{equation}
@@ -106,11 +109,11 @@ X_\alpha(t) \triangleq \sqrt{2}\,B_\alpha(t) - |t|^\alpha, \qquad t \in \R,
 which is normalized so that $\EE[e^{X_\alpha(t)}] = 1$ for every $t \in \R$.
 
 \begin{definition}[Pickands, Wills, and discrete Pickands constants]\label{def:pickands-constants}
-For $\alpha \in (0, 2]$, a horizon $T > 0$, and a grid spacing $\delta > 0$, the \emph{finite-horizon Pickands constant} (also known as the \emph{Wills functional} \cite{Vitale1996}), the \emph{Pickands constant}, and the \emph{discrete Pickands constant} are defined by
+For $\alpha \in \ocinterval{0}{2}$, a horizon $T > 0$, and a grid spacing $\delta > 0$, the \emph{finite-horizon Pickands constant} (also known as the \emph{Wills functional} \cite{Vitale1996}), the \emph{Pickands constant}, and the \emph{discrete Pickands constant} are defined by
 \begin{align}
 \cH_\alpha(T) &\triangleq \EE\!\left[\sup_{t \in [0, T]} e^{X_\alpha(t)}\right], \label{eq:def-HT}\\
-\cH_\alpha &\triangleq \lim_{T \to \infty} \frac{\cH_\alpha(T)}{T} \in (0, \infty), \label{eq:def-H}\\
-\cH_\alpha^\delta &\triangleq \lim_{T \to \infty} \frac{1}{T}\, \EE\!\left[\sup_{t \in [0, T] \cap \delta\Z} e^{X_\alpha(t)}\right] \in (0, \infty). \label{eq:def-Hdelta}
+\cH_\alpha &\triangleq \lim_{T \to \infty} \frac{\cH_\alpha(T)}{T} \in \oointerval{0}{\infty}, \label{eq:def-H}\\
+\cH_\alpha^\delta &\triangleq \lim_{T \to \infty} \frac{1}{T}\, \EE\!\left[\sup_{t \in [0, T] \cap \delta\Z} e^{X_\alpha(t)}\right] \in \oointerval{0}{\infty}. \label{eq:def-Hdelta}
 \end{align}
 More generally, for any centered continuous Gaussian process $U = (U(t))_{t \in \R}$ with stationary increments and $U(0) = 0$, the generalized constants $\cH_U(T)$, $\cH_U$, and $\cH_U^\delta$ are defined by replacing $X_\alpha(t)$ with $\sqrt{2}\,U(t) - \Var(U(t))$ in \eqref{eq:def-HT}--\eqref{eq:def-Hdelta} (see \cite{Debicki2006, DebickiEngelkeHashorva2017}).
 \end{definition}
@@ -139,7 +142,7 @@ corresponding to standard Brownian motion and to the random line $B_2(t) = t Z_0
 \noindent\emph{Simulated values.} Dieker and Yakir \cite{DiekerYakir2014} estimated $\cH_\alpha$ for $0.7 \le \alpha < 2$ via an exact Monte Carlo representation, though their own error analysis degrades to unusable widths when $\alpha < 1$, and Choi \cite{Choi2015} published a second set of simulated estimates. No reliable numerical estimates appear to be available for $\alpha < 0.7$. Table~\ref{tab:known-values} and Figure~\ref{fig:comparison-bounds} display these simulated values alongside the certified bounds proved in this paper.
 
 \smallskip
-\noindent\emph{The conjectured formula $1/\Gamma(1/\alpha)$.} Because the simple expression $1/\Gamma(1/\alpha)$ interpolates both exact values $\cH_1 = 1$ and $\cH_2 = 1/\sqrt{\pi}$, it was long conjectured to equal $\cH_\alpha$ for all $\alpha \in (0, 2]$. The simulations of Dieker and Yakir \cite{DiekerYakir2014} cast strong numerical doubt on this identity, and Harper \cite{Harper2017} disproved it rigorously for sufficiently small $\alpha$.
+\noindent\emph{The conjectured formula $1/\Gamma(1/\alpha)$.} Because the simple expression $1/\Gamma(1/\alpha)$ interpolates both exact values $\cH_1 = 1$ and $\cH_2 = 1/\sqrt{\pi}$, it was long conjectured to equal $\cH_\alpha$ for all $\alpha \in \ocinterval{0}{2}$. The simulations of Dieker and Yakir \cite{DiekerYakir2014} cast strong numerical doubt on this identity, and Harper \cite{Harper2017} disproved it rigorously for sufficiently small $\alpha$.
 
 \smallskip
 \noindent\emph{Proved bounds.} Prior to the present work, explicit analytical bounds on $\cH_\alpha$ fell into three main groups:
@@ -154,19 +157,19 @@ this yields the time-change upper bound
 \end{equation}
 which equals $1$ at $\alpha = 1$ and $2/\sqrt{\pi}$ at $\alpha = 2$. D\k{e}bicki and Kisowski's Brownian--linear comparison \cite{DebickiKisowski2008} provides a complementary upper bound that recovers $1/\sqrt{\pi}$ at $\alpha = 2$; we examine it in detail in Section~\ref{subsec:literature}.
 
-\item \emph{Lower bounds on $\alpha \in (0, 2]$.} Refining an earlier double-sum Bonferroni bound of D\k{e}bicki, Michna, and Rolski, Michna \cite[Theorem~1]{Michna2017} established the explicit lower bound
+\item \emph{Lower bounds on $\alpha \in \ocinterval{0}{2}$.} Refining an earlier double-sum Bonferroni bound of D\k{e}bicki, Michna, and Rolski, Michna \cite[Theorem~1]{Michna2017} established the explicit lower bound
 \begin{equation}\label{eq:lb-michna}
-\cH_\alpha \ge \underline{\cH}_\alpha^{\mathrm{M}} \triangleq \frac{\alpha}{2^{2 + 2/\alpha}\,\Gamma(1/\alpha)}, \qquad \alpha \in (0, 2].
+\cH_\alpha \ge \underline{\cH}_\alpha^{\mathrm{M}} \triangleq \frac{\alpha}{2^{2 + 2/\alpha}\,\Gamma(1/\alpha)}, \qquad \alpha \in \ocinterval{0}{2}.
 \end{equation}
 On $[1, 2]$, \eqref{eq:lb-michna} evaluates to $0.0625$ at $\alpha = 1$, $0.1099$ at $\alpha = 1.5$, and $1/(4\sqrt{\pi}) \approx 0.1410$ at $\alpha = 2$, falling short of $\cH_\alpha$ by factors of $4$ to $16$. Harper \cite[Corollary~1]{Harper2017} proved $\cH_\alpha \ge c_{\mathrm{H}}\,\alpha^{5/2}(1.15279)^{1/\alpha}/\Gamma(1/\alpha)$ for an unspecified absolute constant $c_{\mathrm{H}} > 0$; while this suffices to refute $\cH_\alpha = 1/\Gamma(1/\alpha)$ for sufficiently small $\alpha$, the inexplicit constant prevents direct numerical evaluation on $[1, 2]$.
 
-\item \emph{Upper bounds on $\alpha \in (0, 1]$.} Shao \cite[Eq.~(1.5)]{Shao1996} (in the form recorded in \cite[Remark~6]{BMNZ2018}) established
+\item \emph{Upper bounds on $\alpha \in \ocinterval{0}{1}$.} Shao \cite[Eq.~(1.5)]{Shao1996} (in the form recorded in \cite[Remark~6]{BMNZ2018}) established
 \begin{equation}\label{eq:ub-shao}
-\cH_\alpha \le \overline{\cH}_\alpha^{\mathrm{Shao}} \triangleq \left(0.77\,\alpha + 3.41\,\alpha^{1/2}\!\left(4.4 - \frac{\alpha}{2}\log\!\left(0.4 + \frac{2.5}{\alpha}\right)\right)^{\!\!1/2}\right)^{\!\!2/\alpha}, \qquad \alpha \in (0, 1].
+\cH_\alpha \le \overline{\cH}_\alpha^{\mathrm{Shao}} \triangleq \left(0.77\,\alpha + 3.41\,\alpha^{1/2}\!\left(4.4 - \frac{\alpha}{2}\log\!\left(0.4 + \frac{2.5}{\alpha}\right)\right)^{\!\!1/2}\right)^{\!\!2/\alpha}, \qquad \alpha \in \ocinterval{0}{1}.
 \end{equation}
 Borovkov, Mishura, Novikov, and Zhitlukhin \cite[Remark~6]{BMNZ2018} combined Shao's inequality $\cH_\alpha \le (\frac{1}{\sqrt{2}}e\alpha\,\mathfrak{m}_\alpha)^{2/\alpha}$ (where $\mathfrak{m}_\alpha \triangleq \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$) with a Chatterjee-chaining upper bound $\mathfrak{m}_\alpha < 1.695\,(\alpha/2)^{-1/2}$ (proved in \cite[Corollary~2]{BMNZ2018} when $2^{4/\alpha} \in \N$ and extended to general $\alpha$ via \cite[Remark~5]{BMNZ2018}) to obtain
 \begin{equation}\label{eq:ub-bmnz}
-\cH_\alpha < \overline{\cH}_\alpha^{\mathrm{BMNZ}} \triangleq (21.23\,\alpha)^{1/\alpha}, \qquad \alpha \in (0, 1],
+\cH_\alpha < \overline{\cH}_\alpha^{\mathrm{BMNZ}} \triangleq (21.23\,\alpha)^{1/\alpha}, \qquad \alpha \in \ocinterval{0}{1},
 \end{equation}
 which evaluates to $112.68$ at $\alpha = 0.5$ and $21.23$ at $\alpha = 1$.
 \end{enumerate}
@@ -196,7 +199,7 @@ $\alpha$ & Exact & Lower & Upper & DY & DY bounds & Choi \\
 
 \subsection{Main results}
 
-Our first main theorem gives explicit upper bounds on $\cH_\alpha$ for $\alpha \in (1, 2)$ in three progressively simpler forms: an exact Airy-function representation, a one-dimensional elementary integral, and a closed-form bound requiring no integration. The starting point is Young's inequality $|t|^\alpha \le \lambda|t| + \mu t^2$ with $\lambda \triangleq (2 - \alpha)\gamma^{\alpha - 1}$ and $\mu \triangleq (\alpha - 1)\gamma^{-(2 - \alpha)}$, which holds for all $t \in \R$ with equality at the contact point $|t| = \gamma > 0$. The right-hand side is the variogram of $W_{\lambda, \mu}(t) \triangleq \sqrt{\lambda}\,B_1(t) + \sqrt{\mu}\,t Z_0$ ($Z_0 \sim \mathcal{N}(0, 1)$ independent of $B_1$), so varying $\gamma$ balances short-scale Brownian fluctuations ($\lambda$) against large-scale parabolic curvature ($\mu$). By exponential variogram comparison (Lemma~\ref{lem:slepian-exp}), $\cH_\alpha \le \cH_{W_{\lambda, \mu}}$; conditioning on the random slope $Z_0$, completing the square, and tilting at the parabola vertex splits the supremum into two independent copies of the parabolic Brownian supremum below with dimensionless curvature $\kappa \triangleq \sqrt{\mu}/\lambda$. Because Brownian hitting times of a parabolic boundary are governed by the Airy ODE \cite{Salminen1988, Groeneboom1989}, its survival function admits exact Airy contour and residue formulas, while supporting linear tangents remove all special functions.
+Our first main theorem gives explicit upper bounds on $\cH_\alpha$ for $\alpha \in \oointerval{1}{2}$ in three progressively simpler forms: an exact Airy-function representation, a one-dimensional elementary integral, and a closed-form bound requiring no integration. The starting point is Young's inequality $|t|^\alpha \le \lambda|t| + \mu t^2$ with $\lambda \triangleq (2 - \alpha)\gamma^{\alpha - 1}$ and $\mu \triangleq (\alpha - 1)\gamma^{-(2 - \alpha)}$, which holds for all $t \in \R$ with equality at the contact point $|t| = \gamma > 0$. The right-hand side is the variogram of $W_{\lambda, \mu}(t) \triangleq \sqrt{\lambda}\,B_1(t) + \sqrt{\mu}\,t Z_0$ ($Z_0 \sim \mathcal{N}(0, 1)$ independent of $B_1$), so varying $\gamma$ balances short-scale Brownian fluctuations ($\lambda$) against large-scale parabolic curvature ($\mu$). By exponential variogram comparison (Lemma~\ref{lem:slepian-exp}), $\cH_\alpha \le \cH_{W_{\lambda, \mu}}$; conditioning on the random slope $Z_0$, completing the square, and tilting at the parabola vertex splits the supremum into two independent copies of the parabolic Brownian supremum below with dimensionless curvature $\kappa \triangleq \sqrt{\mu}/\lambda$. Because Brownian hitting times of a parabolic boundary are governed by the Airy ODE \cite{Salminen1988, Groeneboom1989}, its survival function admits exact Airy contour and residue formulas, while supporting linear tangents remove all special functions.
 
 \begin{definition}[Parabolic Brownian supremum and its exponential functional]\label{def:parabolic-sup}
 For $\kappa > 0$, let $M_+(\kappa)$ and $M_-(\kappa)$ be independent copies of the one-sided supremum of a standard Brownian motion with combined linear and parabolic drift,
@@ -224,8 +227,8 @@ F_{\mathrm{elem}}(\kappa) &\triangleq \inf_{b > 0}\exp\!\left(\frac{b^2}{4\kappa
 \end{align}
 
 \begin{mainresult}
-\begin{theorem}[Upper bounds for {$\alpha\in(1,2)$}]\label{thm:ub-main}
-Let $\alpha \in (1, 2)$. For every $\gamma > 0$, set $\lambda \triangleq (2 - \alpha)\gamma^{\alpha - 1}$, $\mu \triangleq (\alpha - 1)\gamma^{-(2 - \alpha)}$, and $\kappa \triangleq \sqrt{\mu}/\lambda = \frac{\sqrt{\alpha - 1}}{2 - \alpha}\,\gamma^{-\alpha/2}$.
+\begin{theorem}[Upper bounds for {$\alpha\in\oointerval{1}{2}$}]\label{thm:ub-main}
+Let $\alpha \in \oointerval{1}{2}$. For every $\gamma > 0$, set $\lambda \triangleq (2 - \alpha)\gamma^{\alpha - 1}$, $\mu \triangleq (\alpha - 1)\gamma^{-(2 - \alpha)}$, and $\kappa \triangleq \sqrt{\mu}/\lambda = \frac{\sqrt{\alpha - 1}}{2 - \alpha}\,\gamma^{-\alpha/2}$.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
 \item \emph{Exact Young--Slepian--Airy upper bound.} One has
 \begin{equation}\label{eq:ub-airy}
@@ -258,7 +261,7 @@ Moreover, as $\varepsilon \triangleq 2 - \alpha \downarrow 0$, the no-integral b
 \begin{equation}\label{eq:ub-log-rate}
 \cH_{2 - \varepsilon} \le \overline{\cH}_{2 - \varepsilon}^{\mathrm{elem}} \le \frac{1}{\sqrt{\pi}} + \frac{1}{4\sqrt{\pi}}\,\varepsilon\log\!\left(\frac{1}{\varepsilon}\right) + \frac{3\cdot 4^{-1/3} - 1/2}{\sqrt{\pi}}\,\varepsilon + O\!\left(\varepsilon^2\log^2(1/\varepsilon)\right).
 \end{equation}
-Finally, for every $\alpha \in (1, 2)$, $T > 0$, $\delta > 0$, and $\gamma > 0$, with $W_{\lambda, \mu}(t) \triangleq \sqrt{\lambda}\,B_1(t) + \sqrt{\mu}\,t\,Z_0$ ($Z_0 \sim \mathcal{N}(0, 1)$ independent of $B_1$),
+Finally, for every $\alpha \in \oointerval{1}{2}$, $T > 0$, $\delta > 0$, and $\gamma > 0$, with $W_{\lambda, \mu}(t) \triangleq \sqrt{\lambda}\,B_1(t) + \sqrt{\mu}\,t\,Z_0$ ($Z_0 \sim \mathcal{N}(0, 1)$ independent of $B_1$),
 \begin{equation}\label{eq:ub-HT-Hdelta}
 \cH_\alpha(T) \le \frac{\sqrt{\mu}}{\sqrt{\pi}}\,T\,F(\kappa) + \EE\!\left[e^{M_+(\kappa)}\right] \qquad \text{and} \qquad \cH_\alpha^\delta \le \cH_{W_{\lambda, \mu}}^\delta \le \frac{\sqrt{\mu}}{\sqrt{\pi}}\,F(\kappa).
 \end{equation}
@@ -270,14 +273,14 @@ Remarkably, the integral-free bound \eqref{eq:ub-log-rate} already captures the 
 
 On the lower side, we develop two complementary mechanisms: a discrete Hunter--Worsley bound (Theorem~\ref{thm:lb-hw}) that is exact at $\alpha = 2$ and sharp across the upper portion of $(1, 2)$, and a two-component Slepian comparison (Theorem~\ref{thm:lb-2c}) that recovers both exact endpoints $\alpha = 1$ and $\alpha = 2$.
 
-To motivate Theorem~\ref{thm:lb-hw}, observe that restricting the supremum to a lattice $\delta\Z$ yields $\cH_\alpha \ge \cH_\alpha^\delta$, and a one-sided telescoping identity (Proposition~\ref{prop:telescoping}) represents $\cH_\alpha^\delta = \delta^{-1}\bigl(1 - \EE[\sup_{m \ge 1} A_m]\bigr)$ in terms of the truncated exponentials $A_m \triangleq \min\bigl(1, e^{X_\alpha(m\delta)}\bigr) \in (0, 1]$. Decomposing the running maximum into record increments, $\sup_{m \ge 1} A_m = A_1 + \sum_{m \ge 2}(A_m - \max_{1 \le j < m} A_j)_+$, and retaining only the $r$ immediate predecessors $J_m^{(r)} \triangleq \{\max(1, m - r), \dots, m - 1\}$ applies the Hunter--Worsley union-bound principle \cite{Hunter1976, Worsley1982} to the continuum of level-exceedance events $\{A_m > x\}$. Unlike naive Bonferroni or double-sum lower bounds such as \eqref{eq:lb-michna} \cite{Michna2017}, which suffer from severe over-subtraction across overlapping clusters, conditioning on local predecessors of order $r = 1$ or $r = 2$ cancels redundant short-range clustering while keeping every summand an explicit Gaussian integral of dimension at most $r + 1$ (at most $3$ for $r = 2$). Beyond a finite cutoff $N \ge 2$, the tail is controlled analytically by the one-dimensional remainder
+To motivate Theorem~\ref{thm:lb-hw}, observe that restricting the supremum to a lattice $\delta\Z$ yields $\cH_\alpha \ge \cH_\alpha^\delta$, and a one-sided telescoping identity (Proposition~\ref{prop:telescoping}) represents $\cH_\alpha^\delta = \delta^{-1}\bigl(1 - \EE[\sup_{m \ge 1} A_m]\bigr)$ in terms of the truncated exponentials $A_m \triangleq \min\bigl(1, e^{X_\alpha(m\delta)}\bigr) \in \ocinterval{0}{1}$. Decomposing the running maximum into record increments, $\sup_{m \ge 1} A_m = A_1 + \sum_{m \ge 2}(A_m - \max_{1 \le j < m} A_j)_+$, and retaining only the $r$ immediate predecessors $J_m^{(r)} \triangleq \{\max(1, m - r), \dots, m - 1\}$ applies the Hunter--Worsley union-bound principle \cite{Hunter1976, Worsley1982} to the continuum of level-exceedance events $\{A_m > x\}$. Unlike naive Bonferroni or double-sum lower bounds such as \eqref{eq:lb-michna} \cite{Michna2017}, which suffer from severe over-subtraction across overlapping clusters, conditioning on local predecessors of order $r = 1$ or $r = 2$ cancels redundant short-range clustering while keeping every summand an explicit Gaussian integral of dimension at most $r + 1$ (at most $3$ for $r = 2$). Beyond a finite cutoff $N \ge 2$, the tail is controlled analytically by the one-dimensional remainder
 \begin{equation}\label{eq:def-RN}
 R_{N, \delta}(\alpha) \triangleq \frac{2}{\delta^2}\int_{N\delta}^\infty \bar{\Phi}\!\left(\frac{t^{\alpha/2}}{\sqrt{2}}\right)\dd t, \qquad N \ge 1.
 \end{equation}
 
 \begin{mainresult}
 \begin{theorem}[Hunter--Worsley lower bounds of order $r$]\label{thm:lb-hw}
-For every $\alpha \in (0, 2]$, $\delta > 0$, and integers $r \ge 1$ and $N \ge 2$,
+For every $\alpha \in \ocinterval{0}{2}$, $\delta > 0$, and integers $r \ge 1$ and $N \ge 2$,
 \begin{equation}\label{eq:lb-hw-general}
 \cH_\alpha \ge \cH_\alpha^\delta \ge \underline{\cH}_\alpha^{\mathrm{HW}(r)}(\delta, N) \triangleq \frac{1}{\delta}\!\left(2\Phi\!\left(\frac{\delta^{\alpha/2}}{\sqrt{2}}\right) - 1 - \sum_{m=2}^N \EE\!\left[\Bigl(A_m - \max_{j \in J_m^{(r)}} A_j\Bigr)_{\!+}\right]\right) - R_{N, \delta}(\alpha).
 \end{equation}
@@ -304,18 +307,18 @@ let $Z_0 \sim \mathcal{N}(0, 1)$, and let $\widetilde{B}_1 = (\widetilde{B}_1(u)
 
 \begin{mainresult}
 \begin{theorem}[Two-component Slepian lower bound for {$\alpha\in[1,2]$}]\label{thm:lb-2c}
-For every $\alpha \in [1, 2]$ and $L > 0$, the function $v$ in \eqref{eq:def-rho-2c} is nondecreasing on $[0, \infty)$, and the centered Gaussian process $Y_{\alpha, L}(t) \triangleq c(t)Z_0 + \widetilde{B}_1(v(t))$ satisfies $\Var(Y_{\alpha, L}(t)) = t^\alpha$ and $\Cov(Y_{\alpha, L}(s), Y_{\alpha, L}(t)) \le \Cov(B_\alpha(s), B_\alpha(t))$ for all $s, t \ge 0$. Consequently:
+For every $\alpha \in [1, 2]$ and $L > 0$, the function $v$ in \eqref{eq:def-rho-2c} is nondecreasing on $\cointerval{0}{\infty}$, and the centered Gaussian process $Y_{\alpha, L}(t) \triangleq c(t)Z_0 + \widetilde{B}_1(v(t))$ satisfies $\Var(Y_{\alpha, L}(t)) = t^\alpha$ and $\Cov(Y_{\alpha, L}(s), Y_{\alpha, L}(t)) \le \Cov(B_\alpha(s), B_\alpha(t))$ for all $s, t \ge 0$. Consequently:
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
 \item For every $\delta > 0$ and $L > 0$, writing $\widetilde{X}_{\alpha, L}(t) \triangleq \sqrt{2}\,Y_{\alpha, L}(t) - t^\alpha$,
 \begin{equation}\label{eq:lb-2c-main}
 \cH_\alpha \ge \cH_\alpha^\delta \ge \underline{\cH}_\alpha^{\mathrm{2C}}(\delta, L) \triangleq \frac{1}{\delta}\, \EE\!\left[\left(1 - \sup_{m \ge 1} e^{\widetilde{X}_{\alpha, L}(m\delta)}\right)_{\!+}\right].
 \end{equation}
-\item For every integer $M \ge \lceil L/\delta \rceil$, replacing the discrete tail $\{m > M\}$ by the continuous Brownian supremum on $[M\delta, \infty)$ yields a lower bound with the Markov representation
+\item For every integer $M \ge \lceil L/\delta \rceil$, replacing the discrete tail $\{m > M\}$ by the continuous Brownian supremum on $\cointerval{M\delta}{\infty}$ yields a lower bound with the Markov representation
 \begin{equation}\label{eq:lb-2c-dp}
 \underline{\cH}_\alpha^{\mathrm{2C}}(\delta, L) \ge \frac{1}{\delta}\int_{-\infty}^\infty \phi(z)\, \PP\!\left(\max_{1 \le m \le M}(\mathcal{E}_0 + S_m(z)) \le 0,\; \mathcal{E}_0 + S_M(z) + \mathcal{E}_1 \le 0\right)\dd z,
 \end{equation}
 where $\mathcal{E}_0, \mathcal{E}_1 \sim \mathrm{Exp}(1)$ are independent of the independent-increment Gaussian walk $S_m(z) \triangleq \sqrt{2}\,\widetilde{B}_1(v(m\delta)) - v(m\delta) + \sqrt{2}\,z\,c(m\delta) - c(m\delta)^2$.
-\item Taking the supremum over $(\delta, L) \in (0, \infty)^2$ recovers both exact endpoints:
+\item Taking the supremum over $\oointerval{\delta}{L} \in \oointerval{0}{\infty}^2$ recovers both exact endpoints:
 \begin{equation}\label{eq:lb-2c-endpoints}
 \sup_{\delta, L > 0} \underline{\cH}_1^{\mathrm{2C}}(\delta, L) = 1 = \cH_1 \qquad \text{and} \qquad \sup_{\delta, L > 0} \underline{\cH}_2^{\mathrm{2C}}(\delta, L) = \frac{1}{\sqrt{\pi}} = \cH_2.
 \end{equation}
@@ -323,29 +326,29 @@ where $\mathcal{E}_0, \mathcal{E}_1 \sim \mathrm{Exp}(1)$ are independent of the
 \end{theorem}
 \end{mainresult}
 
-When $\alpha \in (0, 1]$, the variogram $|h|^\alpha$ is concave in $|h|$ and grows faster than $|h|$ near the origin, so the linear--quadratic majorization of Theorem~\ref{thm:ub-main} is no longer available. Combining subadditivity of $T \mapsto \cH_\alpha(T) - 1$ with Vitale's Wills inequality \cite{Vitale1996} and a midpoint-shifted Gaussian concentration bound on $\mathfrak{m}_\alpha \triangleq \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$ nevertheless yields explicit improvements over \eqref{eq:ub-shao}--\eqref{eq:ub-bmnz}.
+When $\alpha \in \ocinterval{0}{1}$, the variogram $|h|^\alpha$ is concave in $|h|$ and grows faster than $|h|$ near the origin, so the linear--quadratic majorization of Theorem~\ref{thm:ub-main} is no longer available. Combining subadditivity of $T \mapsto \cH_\alpha(T) - 1$ with Vitale's Wills inequality \cite{Vitale1996} and a midpoint-shifted Gaussian concentration bound on $\mathfrak{m}_\alpha \triangleq \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$ nevertheless yields explicit improvements over \eqref{eq:ub-shao}--\eqref{eq:ub-bmnz}.
 
-\begin{proposition}[Upper bounds for {$\alpha\in(0,1]$}]\label{prop:alpha-le-1}
+\begin{proposition}[Upper bounds for {$\alpha\in\ocinterval{0}{1}$}]\label{prop:alpha-le-1}
 Set $\mathfrak{m}_\alpha \triangleq \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-\item For every $\alpha \in (0, 2]$,
+\item For every $\alpha \in \ocinterval{0}{2}$,
 \begin{equation}\label{eq:ub-vitale-sub}
 \cH_\alpha \le \bigl(\sqrt{2}\,\mathfrak{m}_\alpha\bigr)^{2/\alpha}\inf_{x > 0}\frac{e^x - 1}{x^{2/\alpha}}.
 \end{equation}
-\item For every $\alpha \in (0, 2]$, with $d_{k, m} \triangleq \max\!\bigl(|\frac{k - 1}{m} - \frac{1}{2}|, |\frac{k}{m} - \frac{1}{2}|\bigr)$ for $1 \le k \le m$,
+\item For every $\alpha \in \ocinterval{0}{2}$, with $d_{k, m} \triangleq \max\!\bigl(|\frac{k - 1}{m} - \frac{1}{2}|, |\frac{k}{m} - \frac{1}{2}|\bigr)$ for $1 \le k \le m$,
 \begin{equation}\label{eq:m-shifted}
 \mathfrak{m}_\alpha \le \overline{\mathfrak{m}}_\alpha^{\mathrm{shift}} \triangleq \inf_{m \ge 2}\frac{1}{1 - m^{-\alpha/2}}\inf_{\theta > 0}\frac{1}{\theta}\log\!\left(\sum_{k=1}^m \exp\!\left(\frac{\theta^2 d_{k, m}^\alpha}{2}\right)\right).
 \end{equation}
 \end{enumerate}
 \end{proposition}
 
-The inequality \eqref{eq:ub-vitale-sub} strictly improves Shao's factor $(e\alpha/2)^{2/\alpha} = \inf_{x > 0} e^x/x^{2/\alpha}$ for every $\alpha \in (0, 2]$ and attains $\cH_2 = 1/\sqrt{\pi}$ exactly at $\alpha = 2$ (since $\mathfrak{m}_2 = 1/\sqrt{2\pi}$). Pairing \eqref{eq:ub-vitale-sub} with any explicit bound on $\mathfrak{m}_\alpha$ yields an explicit upper bound on $\cH_\alpha$. Using \eqref{eq:m-shifted}, we obtain $30.7$ at $\alpha = 0.7$ and $14.3$ at $\alpha = 0.9$, compared with $47.3$ and $26.6$ from \eqref{eq:ub-bmnz}, with a strict improvement at every $\alpha \in \{0.45, 0.5, \dots, 0.95\}$; for $\alpha \in \{0.2, 0.25, \dots, 0.4\}$, our evaluation of \eqref{eq:m-shifted} does not improve upon \eqref{eq:ub-bmnz}.
+The inequality \eqref{eq:ub-vitale-sub} strictly improves Shao's factor $(e\alpha/2)^{2/\alpha} = \inf_{x > 0} e^x/x^{2/\alpha}$ for every $\alpha \in \ocinterval{0}{2}$ and attains $\cH_2 = 1/\sqrt{\pi}$ exactly at $\alpha = 2$ (since $\mathfrak{m}_2 = 1/\sqrt{2\pi}$). Pairing \eqref{eq:ub-vitale-sub} with any explicit bound on $\mathfrak{m}_\alpha$ yields an explicit upper bound on $\cH_\alpha$. Using \eqref{eq:m-shifted}, we obtain $30.7$ at $\alpha = 0.7$ and $14.3$ at $\alpha = 0.9$, compared with $47.3$ and $26.6$ from \eqref{eq:ub-bmnz}, with a strict improvement at every $\alpha \in \{0.45, 0.5, \dots, 0.95\}$; for $\alpha \in \{0.2, 0.25, \dots, 0.4\}$, our evaluation of \eqref{eq:m-shifted} does not improve upon \eqref{eq:ub-bmnz}.
 
 \subsection{Comparison with the literature}\label{subsec:literature}
 
 Our results advance four strands of the literature on Pickands constants: explicit upper bounds, explicit lower bounds, the status of the conjectured identity $\cH_\alpha = 1/\Gamma(1/\alpha)$, and rigorous numerical enclosure.
 
-On the upper side, existing explicit estimates for $\alpha \in (1, 2)$ rely either on the Brownian time-change inequality \eqref{eq:ub-dk-bdr} of Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a} or on the Brownian--linear variogram comparison of D\k{e}bicki and Kisowski \cite[Theorem~3.1]{DebickiKisowski2008}. The latter already employs the comparator $W_{2 - \alpha, \alpha - 1}$---corresponding to the fixed contact scale $\gamma = 1$ in Theorem~\ref{thm:ub-main}---but estimates its constant through the finite-horizon product bound
+On the upper side, existing explicit estimates for $\alpha \in \oointerval{1}{2}$ rely either on the Brownian time-change inequality \eqref{eq:ub-dk-bdr} of Bisewski, D\k{e}bicki, and Rolski \cite{BisewskiDebickiRolski2022a} or on the Brownian--linear variogram comparison of D\k{e}bicki and Kisowski \cite[Theorem~3.1]{DebickiKisowski2008}. The latter already employs the comparator $W_{2 - \alpha, \alpha - 1}$---corresponding to the fixed contact scale $\gamma = 1$ in Theorem~\ref{thm:ub-main}---but estimates its constant through the finite-horizon product bound
 \begin{equation}\label{eq:dk-product}
  U_{\mathrm{DK},3.1}(\alpha)=\inf_{T>0}\frac{\cH_1((2-\alpha)T)\bigl(1+T\sqrt{(\alpha-1)/\pi}\bigr)}{T},
 \end{equation}
@@ -359,7 +362,7 @@ obtained by bounding the expected supremum of the product of independent factors
 
 On the lower side, explicit bounds have previously been limited to Michna's double-sum inequality \eqref{eq:lb-michna} \cite{Michna2017}, whereas discrete representations of $\cH_\alpha^\delta$ were used primarily for Monte Carlo simulation and mesh-bias analysis \cite{DiekerYakir2014, BisewskiJasnovidov2025}. Our Hunter--Worsley framework (Theorem~\ref{thm:lb-hw}) turns the one-sided lattice representation into short finite sums of at most trivariate Gaussian probabilities with an exact tail bound, while Theorem~\ref{thm:lb-2c} provides a separate time-changed Brownian comparator that is exact at both $\alpha = 1$ and $\alpha = 2$. Table~\ref{tab:comparison-12} compares our certified lower and upper enclosures with the time-change bound \eqref{eq:ub-dk-bdr}, the product bound \eqref{eq:dk-product}, and Michna's lower bound \eqref{eq:lb-michna}.
 
-With respect to the conjectured identity $\cH_\alpha = 1/\Gamma(1/\alpha)$, previous work established its rigorous failure for sufficiently small $\alpha$ \cite{Harper2017}, strong Monte Carlo evidence against it on $(1, 2)$ \cite{DiekerYakir2014}, and a first-order perturbative expansion around $\alpha = 1$ \cite{DelormeRossoWiese2017}. Corollary~\ref{cor:nonasymp-disproof} provides deterministic, non-asymptotic strict inequalities $\cH_\alpha > 1/\Gamma(1/\alpha)$ at explicit exponents near $\alpha = 2$, complementing the asymptotic analysis as $\alpha \uparrow 2$ in the companion paper \cite{PortierLog2026}. Finally, from a computational standpoint, whereas earlier work relied on simulating exact expectations and bounding mesh bias asymptotically \cite{DiekerYakir2014, BisewskiJasnovidov2025}, our bounds produce rigorous interval-arithmetic enclosures at fixed decimal inputs alongside an explicit subdivision error for a convergent deterministic approximation scheme (Proposition~\ref{prop:explicit-mesh}).
+With respect to the conjectured identity $\cH_\alpha = 1/\Gamma(1/\alpha)$, previous work established its rigorous failure for sufficiently small $\alpha$ \cite{Harper2017}, strong Monte Carlo evidence against it on $\oointerval{1}{2}$ \cite{DiekerYakir2014}, and a first-order perturbative expansion around $\alpha = 1$ \cite{DelormeRossoWiese2017}. Corollary~\ref{cor:nonasymp-disproof} provides deterministic, non-asymptotic strict inequalities $\cH_\alpha > 1/\Gamma(1/\alpha)$ at explicit exponents near $\alpha = 2$, complementing the asymptotic analysis as $\alpha \uparrow 2$ in the companion paper \cite{PortierLog2026}. Finally, from a computational standpoint, whereas earlier work relied on simulating exact expectations and bounding mesh bias asymptotically \cite{DiekerYakir2014, BisewskiJasnovidov2025}, our bounds produce rigorous interval-arithmetic enclosures at fixed decimal inputs alongside an explicit subdivision error for a convergent deterministic approximation scheme (Proposition~\ref{prop:explicit-mesh}).
 
 \begin{table}[!ht]
 \centering\small
@@ -376,7 +379,7 @@ $\alpha$ & Michna \cite{Michna2017} & $L$ & $U$ & Time change \cite{BisewskiDebi
 \end{table}
 
 \begin{example}[Enclosure sharpness across regimes]\label{ex:sharpness-regimes}
-Tables~\ref{tab:known-values} and~\ref{tab:comparison-12} reveal three distinct accuracy regimes on $(1, 2)$:
+Tables~\ref{tab:known-values} and~\ref{tab:comparison-12} reveal three distinct accuracy regimes on $\oointerval{1}{2}$:
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em]
 \item \emph{Near the quadratic endpoint ($\alpha \uparrow 2$).} At $\alpha = 1.998$, our certified bounds give $0.56586 \le \cH_{1.998} \le 0.56681$ (rounded outwards to $[0.5658, 0.5669]$ in Table~\ref{tab:known-values}), a relative width below $0.2\%$ ($U/L < 1.002$). This enclosure rigorously excludes Choi's biased simulation estimate $0.5718$ \cite{Choi2015} while containing Dieker and Yakir's point estimate $0.5663$ \cite{DiekerYakir2014}. Tightness here reflects exactness of both comparators at $\alpha = 2$: the Young envelope hugs $|h|^\alpha$ closely at the optimal contact scale $\gamma \asymp \sqrt{2 - \alpha}$, while the Hunter--Worsley record increments for $m \ge 2$ vanish in the quadratic limit.
 \item \emph{Intermediate exponents ($\alpha \in [1.2, 1.5]$).} At $\alpha = 1.25$ and $\alpha = 1.5$, our enclosures $[0.5221, 1.1307]$ and $[0.5898, 0.9533]$ shrink the prior ratio $U/L$ from $18.3$ and $15.6$ down to $2.17$ and $1.62$, respectively, yet still leave a factor of roughly $1.6$--$2.2$. Structurally, this midrange is where $|h|^\alpha$ deviates most strongly from any linear--quadratic envelope $\lambda|h| + \mu h^2$, while on the lower side order-$2$ Hunter--Worsley conditioning inspects only two predecessors and misses longer-range record suppression.
@@ -388,44 +391,101 @@ Tables~\ref{tab:known-values} and~\ref{tab:comparison-12} reveal three distinct 
 
 \begin{figure}[!ht]
 \centering
-\begin{tikzpicture}[x=.25\linewidth,y=1cm,
-  card/.style={draw,rounded corners=2pt,align=center,text width=.255\linewidth,
-      minimum height=12mm,inner sep=4pt,font=\small},
-  bluecard/.style={card,draw=figBlue!65,fill=figBlue!5},
-  tealcard/.style={card,draw=figTeal!75!black,fill=figTeal!7},
-  result/.style={card,draw=black!48,fill=black!3},
-  edge/.style={-{Stealth[length=2mm]},thin,draw=black!65}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\fontsize{8.3}{10.1}\selectfont,
+  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\thinmuskip=3mu\medmuskip=4mu\thickmuskip=5mu},
+  box/.style={draw=black!50, rounded corners=3pt, align=center, inner sep=3.5pt, minimum height=10mm, text width=40mm},
+  analytic/.style={box, fill=green!12!white},
+  certified/.style={box, draw=orange!70!black, fill=orange!13},
+  literature/.style={box, fill=black!13},
+  result/.style={box, draw=black, very thick, fill=green!7!white},
+  open/.style={box, draw=red!55!black, dashed, fill=red!4},
+  dependency/.style={-{Stealth[length=2mm]}, black!65, thick, rounded corners=3pt},
+  heading/.style={font=\bfseries\fontsize{8.5}{10}\selectfont, text=black!65},
+  panel/.style={draw=black!40, rounded corners=4pt, inner sep=6pt, fill=black!2}
 ]
-\node[bluecard] (prior) at (-1.24,0) {\textbf{Variogram comparison}\\ Brownian motion with a Gaussian slope};
-\node[tealcard] (grid) at (0,0) {\textbf{Lattice restriction}\\ $\cH_\alpha^\delta\le\cH_\alpha$};
-\node[tealcard] (cov) at (1.24,0) {\textbf{Covariance comparison}\\ Time-changed Brownian motion with a capped slope};
-\node[bluecard] (airy) at (-1.24,-1.95) {Parabolic Brownian supremum\\ Airy formula and tangents};
-\node[tealcard] (hw) at (0,-1.95) {Record increments\\ Hunter--Worsley $+$ tail};
-\node[tealcard] (markov) at (1.24,-1.95) {Conditional Gaussian walk\\ Brownian tail bound};
-\node[bluecard] (upper) at (-1.24,-3.60) {\textbf{Upper bound $U_\alpha$}\\ Theorem~\ref{thm:ub-main}};
-\node[tealcard] (lower) at (0,-3.60) {\textbf{Lower bound $L_{\mathrm{HW}}$}\\ Theorem~\ref{thm:lb-hw}};
-\node[tealcard] (lowerc) at (1.24,-3.60) {\textbf{Lower bound $L_{\mathrm{2C}}$}\\ Theorem~\ref{thm:lb-2c}};
-\node[result,text width=.88\linewidth] (band) at (0,-5.30) {\textbf{Enclosure} \enspace $\max(L_{\mathrm{HW}},L_{\mathrm{2C}})\le\cH_\alpha\le U_\alpha$\\
-  \textbf{Conjecture} \enspace $L_{\mathrm{HW}}>1/\Gamma(1/\alpha)\ \Longrightarrow\ \cH_\alpha>1/\Gamma(1/\alpha)$};
-\draw[edge] (prior)--(airy);
-\draw[edge] (airy)--(upper);
-\draw[edge] (grid)--(hw);
-\draw[edge] (hw)--(lower);
-\draw[edge] (cov)--(markov);
-\draw[edge] (markov)--(lowerc);
-\draw[edge] (upper.south)--(band.north -| upper.south);
-\draw[edge] (lower.south)--(band.north -| lower.south);
-\draw[edge] (lowerc.south)--(band.north -| lowerc.south);
+
+% Generated by maps.py; edit the specification there.
+
+\node[heading] at (0.0,1.00) {Comparison};
+\node[heading] at (4.8,1.00) {Key steps};
+\node[heading] at (9.6,1.00) {Computation};
+\node[heading] at (14.4,1.00) {Results};
+\node[analytic] (vario) at (0.00,0.00) {\textbf{Variogram comparison}\\
+  Brownian motion and slope\\
+  Lemma~\ref*{lem:slepian-exp}, Prop.~\ref*{prop:W-exact}};
+\node[analytic] (tel) at (0.00,-1.55) {\textbf{Discrete telescoping}\\
+  Lattice constant\\
+  Proposition~\ref*{prop:telescoping}};
+\node[analytic] (cov) at (0.00,-4.65) {\textbf{Covariance comparison}\\
+  Capped random slope\\
+  Lemma~\ref*{lem:slepian-2c}};
+\node[analytic] (sub) at (0.00,-6.20) {\textbf{Expected supremum}\\
+  Bounds for $\alpha\le1$\\
+  Section~\ref*{sec:alpha-le-1}};
+\node[analytic] (airy) at (4.80,0.00) {\textbf{Parabolic supremum}\\
+  Airy formula, tangents\\
+  Propositions~\ref*{prop:airy-exact} and~\ref*{prop:F-elem}};
+\node[literature] (hw) at (4.80,-1.55) {\textbf{Hunter--Worsley inequality}\\
+  Union bound along a tree};
+\node[analytic] (inner) at (9.60,-1.55) {\textbf{Inner integration}\\
+  Dimension at most three\\
+  Proposition~\ref*{prop:cond-exp}};
+\node[certified] (cert) at (9.60,-3.10) {\textbf{Interval certificates}\\
+  Outward rounding\\
+  Table~\ref*{tab:certificates}};
+\node[result] (ub) at (14.40,0.00) {\textbf{Upper bounds, $1<\alpha<2$}\\
+  Airy and elementary bounds\\
+  Theorem~\ref*{thm:ub-main}};
+\node[result] (lb) at (14.40,-1.55) {\textbf{Hunter--Worsley bound}\\
+  Explicit tail remainder\\
+  Theorem~\ref*{thm:lb-hw}};
+\node[result] (dis) at (14.40,-3.10) {\textbf{$\cH_\alpha>1/\Gamma(1/\alpha)$}\\
+  Eleven exponents near $2$\\
+  Corollary~\ref*{cor:nonasymp-disproof}};
+\node[result] (lb2) at (14.40,-4.65) {\textbf{Two-component bound}\\
+  Exact at $\alpha=1$ and $\alpha=2$\\
+  Theorem~\ref*{thm:lb-2c}};
+\node[result] (small) at (14.40,-6.20) {\textbf{Upper bounds, $\alpha\le1$}\\
+  Expected supremum of $B_\alpha$\\
+  Proposition~\ref*{prop:alpha-le-1}};
+\begin{scope}[on background layer]
+  \node[panel, fit=(ub)(lb)(dis)(lb2)(small)] {};
+  \draw[dependency] (vario) -- (airy);
+  \draw[dependency] (airy) -- (ub);
+  \draw[dependency] (tel) -- (hw);
+  \draw[dependency] (hw) -- (inner);
+  \draw[dependency] (inner) -- (lb);
+  \draw[dependency] (inner) -- (cert);
+  \draw[dependency] (cert) -- (dis);
+  \draw[dependency] (lb) -- (dis);
+  \draw[dependency] (cov) -- (lb2);
+  \draw[dependency] (sub) -- (small);
+\end{scope}
+\begin{scope}[shift={(2.90,-4.68)}, every node/.style={font=\fontsize{8}{9.5}\selectfont, anchor=west}]
+  \draw[draw=black, very thick, fill=green!7!white, rounded corners=1pt] (0,1.99) rectangle ++(0.28,0.24);
+  \node at (0.4,2.11) {Result of the paper};
+  \draw[draw=black!50, fill=green!12!white, rounded corners=1pt] (0,1.57) rectangle ++(0.28,0.24);
+  \node at (0.4,1.69) {Analytical step};
+  \draw[draw=orange!70!black, fill=orange!13, rounded corners=1pt] (0,1.15) rectangle ++(0.28,0.24);
+  \node at (0.4,1.27) {Exact computer check};
+  \draw[draw=black!50, fill=black!13, rounded corners=1pt] (0,0.73) rectangle ++(0.28,0.24);
+  \node at (0.4,0.85) {Literature};
+  \draw[dependency] (0,0.43) -- ++(0.56,0);
+  \node at (0.65,0.43) {Used in the proof};
+\end{scope}
 \end{tikzpicture}
-\caption{Logical architecture of the proofs for $\alpha \in (1, 2)$, showing the three comparison and decomposition chains that feed into the bilateral enclosure of $\cH_\alpha$. The upper bound $U_\alpha$ (Theorem~\ref{thm:ub-main}) and the Hunter--Worsley lower bound $L_{\mathrm{HW}}$ (Theorem~\ref{thm:lb-hw}) produce the certified intervals and the strict inequalities $\cH_\alpha > 1/\Gamma(1/\alpha)$ of Corollary~\ref{cor:nonasymp-disproof}; the two-component lower bound $L_{\mathrm{2C}}$ (Theorem~\ref{thm:lb-2c}) is established analytically and left for future numerical evaluation.}
+}
+\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it.}
 \label{fig:proof-map}
 \end{figure}
 
-Figure~\ref{fig:proof-map} summarizes the three parallel proof chains for $\alpha \in (1, 2)$. The remainder of the paper is organized as follows. Section~\ref{sec:gaussian-comparison} proves the exponential variogram comparison lemma (Lemma~\ref{lem:slepian-exp}) and evaluates the generalized Pickands constant of the Young comparator $W_{\lambda, \mu}$ in terms of $F(\kappa)$ (Proposition~\ref{prop:W-exact}). Section~\ref{sec:parabolic-airy} analyzes the parabolic Brownian supremum $M_+(\kappa)$, deriving its Airy representations (Proposition~\ref{prop:airy-exact}) and elementary tangent bounds (Proposition~\ref{prop:F-elem}), and completes the proof of Theorem~\ref{thm:ub-main}. Section~\ref{sec:hw-lower} develops the discrete telescoping identity, the Hunter--Worsley bounds, and their orthant-probability reduction for interval-arithmetic certification, proving Theorem~\ref{thm:lb-hw} and Corollary~\ref{cor:nonasymp-disproof}. Section~\ref{sec:2c-lower} establishes the two-component Slepian lower bound of Theorem~\ref{thm:lb-2c}, and Section~\ref{sec:alpha-le-1} proves the $\alpha \in (0, 1]$ upper bounds of Proposition~\ref{prop:alpha-le-1}. Finally, Section~\ref{sec:consequences} collects additional bounds and consequences, including the univariate lattice comparison, the sharpened Airy correction near $\alpha = 2$, a constructive deterministic approximation scheme, and transfers to Gaussian tails and Piterbarg functionals.
+Figure~\ref{fig:proof-map} summarizes the three parallel proof chains for $\alpha \in \oointerval{1}{2}$. The remainder of the paper is organized as follows. Section~\ref{sec:gaussian-comparison} proves the exponential variogram comparison lemma (Lemma~\ref{lem:slepian-exp}) and evaluates the generalized Pickands constant of the Young comparator $W_{\lambda, \mu}$ in terms of $F(\kappa)$ (Proposition~\ref{prop:W-exact}). Section~\ref{sec:parabolic-airy} analyzes the parabolic Brownian supremum $M_+(\kappa)$, deriving its Airy representations (Proposition~\ref{prop:airy-exact}) and elementary tangent bounds (Proposition~\ref{prop:F-elem}), and completes the proof of Theorem~\ref{thm:ub-main}. Section~\ref{sec:hw-lower} develops the discrete telescoping identity, the Hunter--Worsley bounds, and their orthant-probability reduction for interval-arithmetic certification, proving Theorem~\ref{thm:lb-hw} and Corollary~\ref{cor:nonasymp-disproof}. Section~\ref{sec:2c-lower} establishes the two-component Slepian lower bound of Theorem~\ref{thm:lb-2c}, and Section~\ref{sec:alpha-le-1} proves the $\alpha \in \ocinterval{0}{1}$ upper bounds of Proposition~\ref{prop:alpha-le-1}. Finally, Section~\ref{sec:consequences} collects additional bounds and consequences, including the univariate lattice comparison, the sharpened Airy correction near $\alpha = 2$, a constructive deterministic approximation scheme, and transfers to Gaussian tails and Piterbarg functionals.
 
 \section{Gaussian Comparison and Young Variogram Majorization}\label{sec:gaussian-comparison}
 
-This section establishes the comparison engine underlying our upper bounds for $\alpha \in (1, 2)$ and the lattice comparison of Section~\ref{sec:consequences}. We first prove an exponential variogram comparison lemma valid on arbitrary compact index sets and with arbitrary bounded drifts, and then apply it to fractional Brownian motion via Young's inequality to evaluate the generalized Pickands constant of the resulting Brownian-plus-random-slope comparator. For stationary Brown--Resnick processes ($f \equiv 0$), the comparison principle below is Theorem~3.1 of D\k{e}bicki and Hashorva \cite{DebickiHashorva2020}; we include a short, self-contained Gaussian interpolation proof that also covers general deterministic drifts $f$ and avoids max-stable process machinery.
+This section establishes the comparison engine underlying our upper bounds for $\alpha \in \oointerval{1}{2}$ and the lattice comparison of Section~\ref{sec:consequences}. We first prove an exponential variogram comparison lemma valid on arbitrary compact index sets and with arbitrary bounded drifts, and then apply it to fractional Brownian motion via Young's inequality to evaluate the generalized Pickands constant of the resulting Brownian-plus-random-slope comparator. For stationary Brown--Resnick processes ($f \equiv 0$), the comparison principle below is Theorem~3.1 of D\k{e}bicki and Hashorva \cite{DebickiHashorva2020}; we include a short, self-contained Gaussian interpolation proof that also covers general deterministic drifts $f$ and avoids max-stable process machinery.
 
 \begin{lemma}[Exponential Gaussian variogram comparison]\label{lem:slepian-exp}
 Let $K \subset \R$ be a nonempty compact set, let $f : K \to \R$ be a bounded measurable function, and let $U^{(0)} = (U^{(0)}(t))_{t \in K}$ and $U^{(1)} = (U^{(1)}(t))_{t \in K}$ be centered continuous Gaussian processes with variance functions $v_\ell(t) \triangleq \Var(U^{(\ell)}(t))$ ($\ell \in \{0, 1\}$). Suppose that
@@ -458,7 +518,7 @@ Note that $\max_{1 \le i \le n} e^{y_i} \le \Psi_p(\mathbf{y}) \le n^{1/p} \max_
 \[
 \frac{\partial \Psi_p}{\partial y_i}(\mathbf{y}) = \Psi_p(\mathbf{y})\,q_i(\mathbf{y}), \qquad \frac{\partial^2 \Psi_p}{\partial y_i \partial y_j}(\mathbf{y}) = \Psi_p(\mathbf{y})\bigl(p\,q_i(\mathbf{y})\delta_{ij} + (1 - p)\,q_i(\mathbf{y})q_j(\mathbf{y})\bigr),
 \]
-where $q_i(\mathbf{y}) \triangleq e^{p y_i} / \sum_{k=1}^n e^{p y_k} \in (0, 1)$ satisfies $\sum_{i=1}^n q_i(\mathbf{y}) = 1$ and $\delta_{ij}$ is the Kronecker delta. Since $\Psi_p(\mathbf{Y}(\vartheta))$ and its derivatives up to order two are bounded by constant multiples of $\sum_{i=1}^n e^{Y_i(\vartheta)}$, differentiating under the expectation and applying Gaussian integration by parts gives, for $\vartheta \in (0, 1)$,
+where $q_i(\mathbf{y}) \triangleq e^{p y_i} / \sum_{k=1}^n e^{p y_k} \in \oointerval{0}{1}$ satisfies $\sum_{i=1}^n q_i(\mathbf{y}) = 1$ and $\delta_{ij}$ is the Kronecker delta. Since $\Psi_p(\mathbf{Y}(\vartheta))$ and its derivatives up to order two are bounded by constant multiples of $\sum_{i=1}^n e^{Y_i(\vartheta)}$, differentiating under the expectation and applying Gaussian integration by parts gives, for $\vartheta \in \oointerval{0}{1}$,
 \[
 \frac{\mathrm{d}}{\mathrm{d}\vartheta} \EE\bigl[\Psi_p(\mathbf{Y}(\vartheta))\bigr] = \EE\!\left[\sum_{i=1}^n \frac{\partial \Psi_p}{\partial y_i}(\mathbf{Y}(\vartheta))\bigl(-v_i'(\vartheta)\bigr) + \frac{1}{2}\sum_{i,j=1}^n \frac{\partial^2 \Psi_p}{\partial y_i \partial y_j}(\mathbf{Y}(\vartheta))\cdot 2\Sigma_{ij}'(\vartheta)\right],
 \]
@@ -472,12 +532,12 @@ where $\Psi_p$ and $q_i$ are evaluated at $\mathbf Y(\vartheta)$ and all covaria
 \[
 \Sigma_{ii}'(\vartheta) + \Sigma_{jj}'(\vartheta) - 2\Sigma_{ij}'(\vartheta) = \EE\!\left[\bigl(U^{(1)}(t_i) - U^{(1)}(t_j)\bigr)^2\right] - \EE\!\left[\bigl(U^{(0)}(t_i) - U^{(0)}(t_j)\bigr)^2\right] \ge 0
 \]
-by \eqref{eq:variogram-order}. Since $p > 1$, $\Psi_p > 0$, and $q_i > 0$, the derivative is nonnegative on $(0, 1)$, so $\EE[\Psi_p(\mathbf{Y}(0))] \le \EE[\Psi_p(\mathbf{Y}(1))]$. Letting $p \to \infty$ by dominated convergence yields \eqref{eq:slepian-exp-concl}.
+by \eqref{eq:variogram-order}. Since $p > 1$, $\Psi_p > 0$, and $q_i > 0$, the derivative is nonnegative on $\oointerval{0}{1}$, so $\EE[\Psi_p(\mathbf{Y}(0))] \le \EE[\Psi_p(\mathbf{Y}(1))]$. Letting $p \to \infty$ by dominated convergence yields \eqref{eq:slepian-exp-concl}.
 
 For stationary-increment processes with $U^{(\ell)}(0) = 0$, the increment variance is $v_\ell(t - s)$, so $v_0 \le v_1$ implies \eqref{eq:variogram-order} on every compact set $K$. Setting $f \equiv 0$ and choosing $K = [0, T]$ or $K = [0, T] \cap \delta\Z$ gives the first inequality in \eqref{eq:slepian-pickands}; dividing by $T$ and letting $T \to \infty$ (the limits exist by subadditivity, cf.\ \cite{DebickiEngelkeHashorva2017}) yields the remaining two inequalities.
 \end{proof}
 
-We now apply Lemma~\ref{lem:slepian-exp} to fractional Brownian motion $B_\alpha$ with $\alpha \in (1, 2)$. By Young's inequality with conjugate exponents $(2 - \alpha)^{-1} > 1$ and $(\alpha - 1)^{-1} > 1$, for every $\gamma > 0$ and every $h \in \R$,
+We now apply Lemma~\ref{lem:slepian-exp} to fractional Brownian motion $B_\alpha$ with $\alpha \in \oointerval{1}{2}$. By Young's inequality with conjugate exponents $(2 - \alpha)^{-1} > 1$ and $(\alpha - 1)^{-1} > 1$, for every $\gamma > 0$ and every $h \in \R$,
 \begin{equation}\label{eq:young-variogram}
 |h|^\alpha = \bigl(\gamma^{\alpha - 1}|h|\bigr)^{2 - \alpha}\bigl(\gamma^{-(2 - \alpha)}h^2\bigr)^{\alpha - 1} \le (2 - \alpha)\gamma^{\alpha - 1}|h| + (\alpha - 1)\gamma^{-(2 - \alpha)}h^2 = \lambda|h| + \mu h^2,
 \end{equation}
@@ -511,9 +571,9 @@ Make the linear change of variable $z = \sqrt{2\mu}\,s_0$ ($s_0 \in \R$), so tha
 \begin{equation}\label{eq:HW-completed-square}
 \cH_{W_{\lambda, \mu}}(T) = \sqrt{\frac{\mu}{\pi}} \int_{-\infty}^\infty \EE\!\left[\sup_{t \in [0, T]} \exp\!\bigl(\sqrt{2\lambda}\,B_1(t) - \lambda t - \mu(t - s_0)^2\bigr)\right]\dd s_0.
 \end{equation}
-We split the $s_0$-integral into the three domains $(0, T)$, $(-\infty, 0]$, and $[T, \infty)$.
+We split the $s_0$-integral into the three domains $\oointerval{0}{T}$, $\ocinterval{-\infty}{0}$, and $\cointerval{T}{\infty}$.
 
-\emph{1. Interior region $s_0 \in (0, T)$.} Factor out the exponential martingale $L_{s_0} \triangleq \exp(\sqrt{2\lambda}\,B_1(s_0) - \lambda s_0)$ (which satisfies $\EE[L_{s_0}] = 1$) and define the tilted probability measure $\dd\widetilde{\PP}_{s_0} \triangleq L_{s_0}\dd\PP$. Under $\widetilde{\PP}_{s_0}$, the forward increment process $\widehat{B}_+(u) \triangleq B_1(s_0 + u) - B_1(s_0)$ ($u \ge 0$) is independent of $\sigma(B_1(t') : 0 \le t' \le s_0)$, hence remains a standard Brownian motion independent of the backward increment process $\widetilde{B}_-(u) \triangleq B_1(s_0 - u) - B_1(s_0)$ ($u \in [0, s_0]$). Under $\PP$, $\widetilde{B}_-$ is a centered Brownian motion on $[0, s_0]$ with $\Cov(\widetilde{B}_-(u), \sqrt{2\lambda}\,B_1(s_0)) = \sqrt{2\lambda}\,((s_0 - u) - s_0) = -\sqrt{2\lambda}\,u$. By the Cameron--Martin shift under $\widetilde{\PP}_{s_0}$, the process $\widehat{B}_-(u) \triangleq \widetilde{B}_-(u) + \sqrt{2\lambda}\,u$ is a standard Brownian motion on $[0, s_0]$, independent of $\widehat{B}_+$. Substituting $t = s_0 - u$ for $t \in [0, s_0]$ gives
+\emph{1. Interior region $s_0 \in \oointerval{0}{T}$.} Factor out the exponential martingale $L_{s_0} \triangleq \exp(\sqrt{2\lambda}\,B_1(s_0) - \lambda s_0)$ (which satisfies $\EE[L_{s_0}] = 1$) and define the tilted probability measure $\dd\widetilde{\PP}_{s_0} \triangleq L_{s_0}\dd\PP$. Under $\widetilde{\PP}_{s_0}$, the forward increment process $\widehat{B}_+(u) \triangleq B_1(s_0 + u) - B_1(s_0)$ ($u \ge 0$) is independent of $\sigma(B_1(t') : 0 \le t' \le s_0)$, hence remains a standard Brownian motion independent of the backward increment process $\widetilde{B}_-(u) \triangleq B_1(s_0 - u) - B_1(s_0)$ ($u \in [0, s_0]$). Under $\PP$, $\widetilde{B}_-$ is a centered Brownian motion on $[0, s_0]$ with $\Cov(\widetilde{B}_-(u), \sqrt{2\lambda}\,B_1(s_0)) = \sqrt{2\lambda}\,((s_0 - u) - s_0) = -\sqrt{2\lambda}\,u$. By the Cameron--Martin shift under $\widetilde{\PP}_{s_0}$, the process $\widehat{B}_-(u) \triangleq \widetilde{B}_-(u) + \sqrt{2\lambda}\,u$ is a standard Brownian motion on $[0, s_0]$, independent of $\widehat{B}_+$. Substituting $t = s_0 - u$ for $t \in [0, s_0]$ gives
 \[
 \sqrt{2\lambda}\bigl(B_1(s_0 - u) - B_1(s_0)\bigr) - \lambda(s_0 - u - s_0) = \sqrt{2\lambda}\,\widehat{B}_-(u) - 2\lambda u + \lambda u = \sqrt{2\lambda}\,\widehat{B}_-(u) - \lambda u.
 \]
@@ -522,7 +582,7 @@ Hence, by Brownian scaling $\sqrt{2\lambda}\,\widehat{B}_\pm(u/\lambda) \stackre
 \EE\!\left[\sup_{t \in [0, T]} \exp\!\bigl(\sqrt{2\lambda}\,B_1(t) - \lambda t - \mu(t - s_0)^2\bigr)\right]
 = \EE\!\left[\exp\Bigl(\max\bigl(M_+(\kappa; \lambda(T - s_0)),\, M_-(\kappa; \lambda s_0)\bigr)\Bigr)\right],
 \end{equation}
-where $M_\pm(\kappa; T_0) \triangleq \sup_{u \in [0, T_0]}(\sqrt{2}\,B_\pm(u) - u - \kappa^2 u^2)$ are independent for independent standard Brownian motions $B_+, B_-$. Since $M_\pm(\kappa; T_0) \le M_\pm(\kappa)$ monotonically for every $T_0 \ge 0$, the integral over $s_0 \in (0, T)$ is bounded above by $\sqrt{\mu/\pi}\,T\,F(\kappa)$. Moreover, changing variables to $y = s_0/T \in (0, 1)$,
+where $M_\pm(\kappa; T_0) \triangleq \sup_{u \in [0, T_0]}(\sqrt{2}\,B_\pm(u) - u - \kappa^2 u^2)$ are independent for independent standard Brownian motions $B_+, B_-$. Since $M_\pm(\kappa; T_0) \le M_\pm(\kappa)$ monotonically for every $T_0 \ge 0$, the integral over $s_0 \in \oointerval{0}{T}$ is bounded above by $\sqrt{\mu/\pi}\,T\,F(\kappa)$. Moreover, changing variables to $y = s_0/T \in \oointerval{0}{1}$,
 \[
 \frac{1}{T}\int_0^T \EE\!\left[\exp\Bigl(\max\bigl(M_+(\kappa; \lambda(T - s_0)),\, M_-(\kappa; \lambda s_0)\bigr)\Bigr)\right]\dd s_0 \longrightarrow F(\kappa) \qquad \text{as } T \to \infty
 \]
@@ -532,9 +592,9 @@ by monotone convergence (with $F(\kappa) < \infty$ verified in Proposition~\ref{
 \[
 \EE\!\left[\sup_{t \in [0, T]} e^{\sqrt{2\lambda}\,B_1(t) - \lambda t - \mu(t + y)^2}\right] \le e^{-\mu y^2}\, \EE\!\left[\sup_{t \ge 0} e^{\sqrt{2\lambda}\,B_1(t) - \lambda t - \mu t^2}\right] = e^{-\mu y^2}\,\EE\!\left[e^{M_+(\kappa)}\right].
 \]
-Integrating over $y \in [0, \infty)$ gives at most $\sqrt{\frac{\mu}{\pi}}\cdot\frac{\sqrt{\pi}}{2\sqrt{\mu}}\,\EE[e^{M_+(\kappa)}] = \frac{1}{2} \EE[e^{M_+(\kappa)}]$.
+Integrating over $y \in \cointerval{0}{\infty}$ gives at most $\sqrt{\frac{\mu}{\pi}}\cdot\frac{\sqrt{\pi}}{2\sqrt{\mu}}\,\EE[e^{M_+(\kappa)}] = \frac{1}{2} \EE[e^{M_+(\kappa)}]$.
 
-\emph{3. Right boundary $s_0 \ge T$.} Writing $y = s_0 - T \ge 0$, tilting by $L_T = \exp(\sqrt{2\lambda}\,B_1(T) - \lambda T)$ as in Step~1, and setting $u = T - t \in [0, T]$, we have $(t - s_0)^2 = (u + y)^2 \ge u^2 + y^2$, so the integrand is again bounded by $e^{-\mu y^2} \EE[e^{M_-(\kappa)}]$. Integrating over $y \in [0, \infty)$ yields at most $\frac{1}{2} \EE[e^{M_+(\kappa)}]$.
+\emph{3. Right boundary $s_0 \ge T$.} Writing $y = s_0 - T \ge 0$, tilting by $L_T = \exp(\sqrt{2\lambda}\,B_1(T) - \lambda T)$ as in Step~1, and setting $u = T - t \in [0, T]$, we have $(t - s_0)^2 = (u + y)^2 \ge u^2 + y^2$, so the integrand is again bounded by $e^{-\mu y^2} \EE[e^{M_-(\kappa)}]$. Integrating over $y \in \cointerval{0}{\infty}$ yields at most $\frac{1}{2} \EE[e^{M_+(\kappa)}]$.
 
 Summing the three contributions in \eqref{eq:HW-completed-square} establishes \eqref{eq:HW-finite-T}. Because the two boundary terms are nonnegative and uniformly bounded by $\EE[e^{M_+(\kappa)}] < \infty$ independently of $T$, dividing \eqref{eq:HW-completed-square} by $T$ and letting $T \to \infty$ proves \eqref{eq:HW-exact}.
 \end{proof}
@@ -576,13 +636,13 @@ where $c_\kappa \triangleq 2^{1/3}\beta_\kappa^{2/3} = \frac{1}{2}\kappa^{4/3}$ 
 \begin{equation}\label{eq:G-double-int}
 G_\kappa(x) = \frac{e^{-x/2}}{2\pi i}\int_0^\infty \exp\!\left(-c_{\mathrm{sh}} s - u_0 s^2 - \frac{s^3}{3}\right)\!\left(\int_{c_{\mathrm{Br}} - i\infty}^{c_{\mathrm{Br}} + i\infty} e^{z s}\,\frac{\Ai(z + \kappa^{2/3} x)}{\Ai(z)}\dd z\right)\dd s.
 \end{equation}
-Choose $c_{\mathrm{Br}} = c_{\mathrm{sh}} > 0$ (strictly to the right of all zeros $a_k < 0$ of $\Ai$). On the vertical line $z = c_{\mathrm{sh}} + i w$ ($w \in \R$), we have $|e^{(z - c_{\mathrm{sh}})s}| = 1$, while Airy asymptotics \cite[Lemma~A.1]{JansonLouchardMartinLof2010} give $|\Ai(c_{\mathrm{sh}} + \kappa^{2/3} x + i w)/\Ai(c_{\mathrm{sh}} + i w)| = O(\exp(-c_{\mathrm{Ai}} \kappa^{2/3} x |w|^{1/2}))$ as $|w| \to \infty$ for a constant $c_{\mathrm{Ai}} > 0$. The double integral in \eqref{eq:G-double-int} is therefore absolutely convergent. Applying Fubini's theorem to integrate over $s \in (0, \infty)$ first yields
+Choose $c_{\mathrm{Br}} = c_{\mathrm{sh}} > 0$ (strictly to the right of all zeros $a_k < 0$ of $\Ai$). On the vertical line $z = c_{\mathrm{sh}} + i w$ ($w \in \R$), we have $|e^{(z - c_{\mathrm{sh}})s}| = 1$, while Airy asymptotics \cite[Lemma~A.1]{JansonLouchardMartinLof2010} give $|\Ai(c_{\mathrm{sh}} + \kappa^{2/3} x + i w)/\Ai(c_{\mathrm{sh}} + i w)| = O(\exp(-c_{\mathrm{Ai}} \kappa^{2/3} x |w|^{1/2}))$ as $|w| \to \infty$ for a constant $c_{\mathrm{Ai}} > 0$. The double integral in \eqref{eq:G-double-int} is therefore absolutely convergent. Applying Fubini's theorem to integrate over $s \in \oointerval{0}{\infty}$ first yields
 \[
 e^x G_\kappa(x) = \frac{1}{2\pi}\int_{-\infty}^\infty \cJ(c_{\mathrm{sh}} + i w; u_0)\,\frac{e^{x/2}\Ai(c_{\mathrm{sh}} + \kappa^{2/3} x + i w)}{\Ai(c_{\mathrm{sh}} + i w)}\dd w.
 \]
 Because $\cJ(\bar{z}; u_0) = \overline{\cJ(z; u_0)}$ and $\Ai(\bar{z}) = \overline{\Ai(z)}$, the integrand at $-w$ is the complex conjugate of the integrand at $+w$, establishing \eqref{eq:G-contour}.
 
-To derive the Airy-zero series \eqref{eq:G-airy-series}, deform the vertical line $\RePart(z) = c_{\mathrm{sh}}$ into the Hankel-type contour $\Gamma = \Gamma(\varphi_0, x_{\mathrm{H}})$ of \cite[Section~3]{JansonLouchardMartinLof2010} (with $x_{\mathrm{H}} \in (a_1, 0)$ and $\varphi_0 \in (0, \pi/2)$, running from $\infty e^{i(\pi + \varphi_0)}$ through $x_{\mathrm{H}}$ to $\infty e^{i(\pi - \varphi_0)}$, counterclockwise around $(-\infty, 0)$ and clockwise around the right half-plane). Because $\cJ(z; u_0)$ is entire and bounded on every left half-plane $\RePart(z) \le c_{\mathrm{sh}}$, Cauchy's theorem gives
+To derive the Airy-zero series \eqref{eq:G-airy-series}, deform the vertical line $\RePart(z) = c_{\mathrm{sh}}$ into the Hankel-type contour $\Gamma = \Gamma(\varphi_0, x_{\mathrm{H}})$ of \cite[Section~3]{JansonLouchardMartinLof2010} (with $x_{\mathrm{H}} \in \oointerval{a_1}{0}$ and $\varphi_0 \in \oointerval{0}{\pi/2}$, running from $\infty e^{i(\pi + \varphi_0)}$ through $x_{\mathrm{H}}$ to $\infty e^{i(\pi - \varphi_0)}$, counterclockwise around $\oointerval{-\infty}{0}$ and clockwise around the right half-plane). Because $\cJ(z; u_0)$ is entire and bounded on every left half-plane $\RePart(z) \le c_{\mathrm{sh}}$, Cauchy's theorem gives
 \[
 G_\kappa(x) = \frac{e^{-x/2}}{2\pi i}\int_\Gamma \cJ(z; u_0)\,\frac{\Ai(z + \kappa^{2/3} x)}{\Ai(z)}\dd z.
 \]
@@ -590,7 +650,7 @@ Integrating \eqref{eq:def-cJ} by parts once in $s$ yields $\cJ(z; u_0) = (c_{\ma
 \[
 e^{x/2} G_\kappa(x) = \frac{1}{2\pi i}\int_\Gamma \frac{1}{c_{\mathrm{sh}} - z}\,\frac{\Ai(z + \kappa^{2/3} x)}{\Ai(z)}\dd z + \frac{1}{2\pi i}\int_\Gamma \cR(z; u_0)\,\frac{\Ai(z + \kappa^{2/3} x)}{\Ai(z)}\dd z.
 \]
-For the first integral, closing $\Gamma$ on the right along large circular arcs $\{R e^{i\varphi} : |\varphi| \le \pi - \varphi_0\}$ (where $|\Ai(z + \kappa^{2/3} x)/\Ai(z)| = O(\exp(-c_{\mathrm{Ai}} \kappa^{2/3} x R^{1/2}))$ vanishes as $R \to \infty$) encloses only the simple pole at $z = c_{\mathrm{sh}} > 0$ in the clockwise direction, giving $-\operatorname{Res}_{z = c_{\mathrm{sh}}} \frac{\Ai(z + \kappa^{2/3} x)}{(c_{\mathrm{sh}} - z)\Ai(z)} = \Ai(c_{\mathrm{sh}} + \kappa^{2/3} x)/\Ai(c_{\mathrm{sh}})$. For the second integral, a further integration by parts in \eqref{eq:def-cR} shows that $|\cR(z; u_0)| = O(|c_{\mathrm{sh}} - z|^{-3})$ uniformly on $\{\RePart(z) \le x_{\mathrm{H}}\}$. Closing $\Gamma$ on the left along the circular arcs $\Gamma_N'$ of radii $R_N \triangleq (\frac{3}{2}\pi N)^{2/3}$ separating $a_N$ and $a_{N+1}$ (where $|\Ai(z + \kappa^{2/3} x)/\Ai(z)| = O(1)$ by \cite[Lemma~A.2]{JansonLouchardMartinLof2010}), the arc contribution is $O(R_N^{-2}) \to 0$ as $N \to \infty$, and summing the residues at the simple poles $z = a_k$ produces \eqref{eq:G-airy-series}. Since $|a_k| \asymp k^{2/3}$, $|\Ai'(a_k)| \asymp k^{1/6}$, and $\sup_{y \ge 0} |\Ai(a_k + y)| = O(1)$ (and $O(|a_k|^{-1/4}) = O(k^{-1/6})$ for fixed $x > 0$; see \cite[Appendix~A]{JansonLouchardMartinLof2010}), the $k$-th summand is $O(k^{-13/6})$ uniformly in $x \ge 0$ (and $O(k^{-7/3})$ for fixed $x > 0$), so the series converges absolutely and uniformly on $[0, \infty)$.
+For the first integral, closing $\Gamma$ on the right along large circular arcs $\{R e^{i\varphi} : |\varphi| \le \pi - \varphi_0\}$ (where $|\Ai(z + \kappa^{2/3} x)/\Ai(z)| = O(\exp(-c_{\mathrm{Ai}} \kappa^{2/3} x R^{1/2}))$ vanishes as $R \to \infty$) encloses only the simple pole at $z = c_{\mathrm{sh}} > 0$ in the clockwise direction, giving $-\operatorname{Res}_{z = c_{\mathrm{sh}}} \frac{\Ai(z + \kappa^{2/3} x)}{(c_{\mathrm{sh}} - z)\Ai(z)} = \Ai(c_{\mathrm{sh}} + \kappa^{2/3} x)/\Ai(c_{\mathrm{sh}})$. For the second integral, a further integration by parts in \eqref{eq:def-cR} shows that $|\cR(z; u_0)| = O(|c_{\mathrm{sh}} - z|^{-3})$ uniformly on $\{\RePart(z) \le x_{\mathrm{H}}\}$. Closing $\Gamma$ on the left along the circular arcs $\Gamma_N'$ of radii $R_N \triangleq (\frac{3}{2}\pi N)^{2/3}$ separating $a_N$ and $a_{N+1}$ (where $|\Ai(z + \kappa^{2/3} x)/\Ai(z)| = O(1)$ by \cite[Lemma~A.2]{JansonLouchardMartinLof2010}), the arc contribution is $O(R_N^{-2}) \to 0$ as $N \to \infty$, and summing the residues at the simple poles $z = a_k$ produces \eqref{eq:G-airy-series}. Since $|a_k| \asymp k^{2/3}$, $|\Ai'(a_k)| \asymp k^{1/6}$, and $\sup_{y \ge 0} |\Ai(a_k + y)| = O(1)$ (and $O(|a_k|^{-1/4}) = O(k^{-1/6})$ for fixed $x > 0$; see \cite[Appendix~A]{JansonLouchardMartinLof2010}), the $k$-th summand is $O(k^{-13/6})$ uniformly in $x \ge 0$ (and $O(k^{-7/3})$ for fixed $x > 0$), so the series converges absolutely and uniformly on $\cointerval{0}{\infty}$.
 \end{proof}
 
 While Proposition~\ref{prop:airy-exact} evaluates $F(\kappa)$ to arbitrary precision, it is also valuable to have completely elementary upper bounds requiring no Airy functions or complex quadrature. The geometric idea is straightforward: for any slope shift $b > 0$, dominating the parabola $-\kappa^2 u^2$ by its supporting tangent line $-b u + b^2/(4\kappa^2)$ replaces $M_+(\kappa)$ by a shifted Brownian motion with pure linear drift $-(1 + b)u$, whose supremum is exponential of rate $1 + b$. Optimizing $b$ pointwise at each threshold $x > 0$ yields the one-dimensional integral $F_{\mathrm{pw}}(\kappa)$, while keeping $b$ global gives the integral-free bound $F_{\mathrm{elem}}(\kappa)$.
@@ -618,7 +678,7 @@ h_x(b^*(x)) = \frac{\zeta_\kappa(x) + 2}{3}\cdot\frac{3(\zeta_\kappa(x)^2 - 1) -
 \]
 proving \eqref{eq:G-pw-ub}.
 
-Since $t \mapsto 2t - t^2$ is increasing on $[0, 1]$ and $0 \le G_\kappa(x) \le U_\kappa(x) \le 1$, substituting \eqref{eq:G-pw-ub} into \eqref{eq:def-Fkappa} gives $F(\kappa) \le 1 + \int_0^\infty e^x(2U_\kappa(x) - U_\kappa(x)^2)\dd x$. Changing variables to $u \triangleq \zeta_\kappa(x) - 1 \in (0, \infty)$ gives $x = \frac{u(u + 2)}{12\kappa^2}$, $\dd x = \frac{1 + u}{6\kappa^2}\dd u$, and
+Since $t \mapsto 2t - t^2$ is increasing on $[0, 1]$ and $0 \le G_\kappa(x) \le U_\kappa(x) \le 1$, substituting \eqref{eq:G-pw-ub} into \eqref{eq:def-Fkappa} gives $F(\kappa) \le 1 + \int_0^\infty e^x(2U_\kappa(x) - U_\kappa(x)^2)\dd x$. Changing variables to $u \triangleq \zeta_\kappa(x) - 1 \in \oointerval{0}{\infty}$ gives $x = \frac{u(u + 2)}{12\kappa^2}$, $\dd x = \frac{1 + u}{6\kappa^2}\dd u$, and
 \begin{align*}
 x - \frac{u(u + 3)^2}{54\kappa^2} &= -\frac{u^2(2u + 3)}{108\kappa^2}, \\
 x - \frac{2u(u + 3)^2}{54\kappa^2} &= -\frac{u(4u^2 + 15u + 18)}{108\kappa^2},
@@ -635,7 +695,7 @@ Evaluating $\EE[e^{\max(\xi_b, \xi_b')}] = 1 + \int_0^\infty e^y(2e^{-(1+b)y} - 
 Combining Lemma~\ref{lem:slepian-exp} with Propositions~\ref{prop:W-exact}, \ref{prop:airy-exact}, and~\ref{prop:F-elem} now proves Theorem~\ref{thm:ub-main}; the main remaining task is the endpoint asymptotic analysis of the elementary bounds as $\alpha \downarrow 1$ and $\alpha \uparrow 2$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:ub-main}]
-Fix $\alpha \in (1, 2)$ and $\gamma > 0$, with $\lambda, \mu, \kappa$ as in \eqref{eq:lambda-mu}. By Young's inequality \eqref{eq:young-variogram}, $\EE[(B_\alpha(t) - B_\alpha(s))^2] = |t - s|^\alpha \le \lambda|t - s| + \mu(t - s)^2 = \EE[(W_{\lambda, \mu}(t) - W_{\lambda, \mu}(s))^2]$ for all $s, t \in \R$. Lemma~\ref{lem:slepian-exp} and Proposition~\ref{prop:W-exact} immediately yield \eqref{eq:ub-HT-Hdelta} and $\cH_\alpha \le \frac{\sqrt{\mu}}{\sqrt{\pi}} F(\kappa)$. Rewriting $\gamma$ in terms of $\kappa = \frac{\sqrt{\alpha - 1}}{2 - \alpha}\gamma^{-\alpha/2}$ gives
+Fix $\alpha \in \oointerval{1}{2}$ and $\gamma > 0$, with $\lambda, \mu, \kappa$ as in \eqref{eq:lambda-mu}. By Young's inequality \eqref{eq:young-variogram}, $\EE[(B_\alpha(t) - B_\alpha(s))^2] = |t - s|^\alpha \le \lambda|t - s| + \mu(t - s)^2 = \EE[(W_{\lambda, \mu}(t) - W_{\lambda, \mu}(s))^2]$ for all $s, t \in \R$. Lemma~\ref{lem:slepian-exp} and Proposition~\ref{prop:W-exact} immediately yield \eqref{eq:ub-HT-Hdelta} and $\cH_\alpha \le \frac{\sqrt{\mu}}{\sqrt{\pi}} F(\kappa)$. Rewriting $\gamma$ in terms of $\kappa = \frac{\sqrt{\alpha - 1}}{2 - \alpha}\gamma^{-\alpha/2}$ gives
 \[
 \gamma^{-(2 - \alpha)/2} = \left(\gamma^{-\alpha/2}\right)^{(2 - \alpha)/\alpha} = \left(\frac{(2 - \alpha)\kappa}{\sqrt{\alpha - 1}}\right)^{\!\!(2 - \alpha)/\alpha},
 \]
@@ -647,7 +707,7 @@ It remains to prove the endpoint limits \eqref{eq:ub-endpoints}--\eqref{eq:ub-en
 \[
 \kappa\,F_{\mathrm{pw}}(\kappa) = \kappa + \int_0^\infty (1 + 6\kappa w)\!\left(2\exp\!\bigl(-w^2(1 + 4\kappa w)\bigr) - \exp\!\left(-\frac{w}{\kappa}(1 + 5\kappa w + 8\kappa^2 w^2)\right)\right)\dd w.
 \]
-For every $w > 0$ and $\kappa \in (0, 1]$, the integrand is bounded in magnitude by $2(1 + 6w)e^{-w^2} \in L^1(0, \infty)$ and converges pointwise to $2e^{-w^2}$ as $\kappa \downarrow 0$. By dominated convergence, $\lim_{\kappa \downarrow 0} \kappa\,F_{\mathrm{pw}}(\kappa) = 2\int_0^\infty e^{-w^2}\dd w = \sqrt{\pi}$. Hence
+For every $w > 0$ and $\kappa \in \ocinterval{0}{1}$, the integrand is bounded in magnitude by $2(1 + 6w)e^{-w^2} \in L^1\oointerval{0}{\infty}$ and converges pointwise to $2e^{-w^2}$ as $\kappa \downarrow 0$. By dominated convergence, $\lim_{\kappa \downarrow 0} \kappa\,F_{\mathrm{pw}}(\kappa) = 2\int_0^\infty e^{-w^2}\dd w = \sqrt{\pi}$. Hence
 \[
 \limsup_{\alpha \downarrow 1} \overline{\cH}_\alpha^{\mathrm{pw}} \le \lim_{\eta \downarrow 0} \frac{1 - \eta}{\sqrt{\pi}}\,\kappa\,F_{\mathrm{pw}}(\kappa) = 1.
 \]
@@ -662,13 +722,13 @@ For every $s > 0$ and $\kappa > 0$, the term $\frac{2s\kappa^2}{1 + 2s\kappa}$ i
 \sqrt{\frac{\eta}{\pi}}\left(\frac{(1 - \eta)\kappa}{\sqrt{\eta}}\right)^{\!\!\frac{1 - \eta}{1 + \eta}} F_{\mathrm{elem}}(\kappa)
 = \frac{1}{\sqrt{\pi}}\,\eta^{\frac{\eta}{2(1 + \eta)}}(1 - \eta)^{\frac{1 - \eta}{1 + \eta}}\,\kappa^{\frac{1 - \eta}{1 + \eta}}\,F_{\mathrm{elem}}(\kappa).
 \]
-Choosing $\kappa = \sqrt{\eta}$ gives $\kappa^{\frac{1-\eta}{1+\eta}}F_{\mathrm{elem}}(\kappa) = \eta^{-\frac{\eta}{1+\eta}}\bigl(\sqrt{\eta}\,F_{\mathrm{elem}}(\sqrt{\eta})\bigr) \to \sqrt{2e}$ as $\eta \downarrow 0$, so $\limsup_{\alpha \downarrow 1} \overline{\cH}_\alpha^{\mathrm{elem}} \le \sqrt{2e/\pi}$. Conversely, setting $q_\eta \triangleq \frac{1 - \eta}{1 + \eta} \in (0, 1)$, the function $\kappa \mapsto \kappa^{q_\eta}\max(1, \sqrt{2e}/\kappa) = \max\bigl(\kappa^{q_\eta}, \sqrt{2e}\,\kappa^{q_\eta - 1}\bigr)$ attains its global minimum on $(0, \infty)$ uniquely at $\kappa = \sqrt{2e}$ with value $(\sqrt{2e})^{q_\eta}$. Therefore, for every $\eta \in (0, 1)$,
+Choosing $\kappa = \sqrt{\eta}$ gives $\kappa^{\frac{1-\eta}{1+\eta}}F_{\mathrm{elem}}(\kappa) = \eta^{-\frac{\eta}{1+\eta}}\bigl(\sqrt{\eta}\,F_{\mathrm{elem}}(\sqrt{\eta})\bigr) \to \sqrt{2e}$ as $\eta \downarrow 0$, so $\limsup_{\alpha \downarrow 1} \overline{\cH}_\alpha^{\mathrm{elem}} \le \sqrt{2e/\pi}$. Conversely, setting $q_\eta \triangleq \frac{1 - \eta}{1 + \eta} \in \oointerval{0}{1}$, the function $\kappa \mapsto \kappa^{q_\eta}\max(1, \sqrt{2e}/\kappa) = \max\bigl(\kappa^{q_\eta}, \sqrt{2e}\,\kappa^{q_\eta - 1}\bigr)$ attains its global minimum on $\oointerval{0}{\infty}$ uniquely at $\kappa = \sqrt{2e}$ with value $(\sqrt{2e})^{q_\eta}$. Therefore, for every $\eta \in \oointerval{0}{1}$,
 \[
 \overline{\cH}_{1 + \eta}^{\mathrm{elem}} \ge \frac{1}{\sqrt{\pi}}\,\eta^{\frac{\eta}{2(1 + \eta)}}(1 - \eta)^{q_\eta}\,(\sqrt{2e})^{q_\eta} \longrightarrow \sqrt{\frac{2e}{\pi}} \qquad \text{as } \eta \downarrow 0,
 \]
 proving $\lim_{\alpha \downarrow 1} \overline{\cH}_\alpha^{\mathrm{elem}} = \sqrt{2e/\pi}$ and completing \eqref{eq:ub-endpoints}.
 
-\emph{Limit $\alpha \uparrow 2$ and logarithmic rate \eqref{eq:ub-log-rate}.} Set $\varepsilon \triangleq 2 - \alpha \in (0, 1/2)$ and choose $\gamma \triangleq \varepsilon^{1/2}$ in \eqref{eq:lambda-mu}. Then
+\emph{Limit $\alpha \uparrow 2$ and logarithmic rate \eqref{eq:ub-log-rate}.} Set $\varepsilon \triangleq 2 - \alpha \in \oointerval{0}{1/2}$ and choose $\gamma \triangleq \varepsilon^{1/2}$ in \eqref{eq:lambda-mu}. Then
 \[
 \sqrt{\mu}=\sqrt{1-\varepsilon}\,\varepsilon^{-\varepsilon/4}
 =1+\frac{\varepsilon}{4}\log(1/\varepsilon)-\frac{\varepsilon}{2}+O\!\left(\varepsilon^2\log^2(1/\varepsilon)\right),
@@ -691,7 +751,7 @@ Multiplying by $\sqrt{\mu/\pi}$ yields \eqref{eq:ub-log-rate}. Letting $\varepsi
 We now turn to explicit lower bounds via lattice discretization. Restricting $X_\alpha$ to $\delta\Z$ gives $\cH_\alpha \ge \cH_\alpha^\delta$, and our first step is a short telescoping proof of the one-sided discrete Pickands representation (for the related two-sided representation, see \cite[Proposition~4]{DiekerYakir2014} and \cite[Eq.~(4)]{BisewskiJasnovidov2025}). Because this representation expresses $\cH_\alpha^\delta$ in terms of the expectation of a running maximum of truncated exponentials $A_m = \min(1, e^{X_\alpha(m\delta)})$, bounding that maximum from above via Hunter--Worsley record increments leads directly to Theorem~\ref{thm:lb-hw}, and an orthant-probability reformulation enables the 100-bit interval-arithmetic certification of Corollary~\ref{cor:nonasymp-disproof}.
 
 \begin{proposition}[Exact discrete telescoping identity]\label{prop:telescoping}
-For every $\alpha \in (0, 2]$ and $\delta > 0$,
+For every $\alpha \in \ocinterval{0}{2}$ and $\delta > 0$,
 \begin{equation}\label{eq:telescoping}
 \cH_\alpha \ge \cH_\alpha^\delta = \frac{1}{\delta}\, \EE\!\left[\left(1 - \sup_{m \ge 1} e^{X_\alpha(m\delta)}\right)_{\!+}\right] = \frac{1}{\delta}\!\left(1 - \EE\!\left[\sup_{m \ge 1} \min\bigl(1, e^{X_\alpha(m\delta)}\bigr)\right]\right).
 \end{equation}
@@ -744,7 +804,7 @@ Consequently, for $A_m = \min(1, e^{X_\alpha(m\delta)})$:
 \begin{proof}
 For $x < 0$, $(\min(1, e^Y) - e^x)_+ = (1 - e^x)\ind{Y \ge 0} + (e^Y - e^x)\ind{x \le Y < 0} = \ind{Y \ge 0} - e^x\ind{Y \ge x} + e^Y\ind{x \le Y < 0}$. Taking expectations and using the Gaussian exponential moment identity $\EE[e^Y\ind{y_1 \le Y < y_2}] = e^{\nu + \sigma^2/2}[\Phi((y_2 - \nu - \sigma^2)/\sigma) - \Phi((y_1 - \nu - \sigma^2)/\sigma)]$ gives \eqref{eq:inner-gauss-formula}.
 
-For (a) and (b), note that if $\max_{j \in J_m^{(r)}} X_\alpha(j\delta) \ge 0$, then $\max_{j \in J_m^{(r)}} A_j = 1 \ge A_m$, so the positive part vanishes identically. Conditioning on $X_\alpha((m-1)\delta)$ for $r = 1$ (or on $\mathbf{X}_{12}$ for $r = 2$, noting $\mathbf{C}_{12}$ is positive definite for $\alpha \in (0, 2)$ and $\sigma_r = 0$ at $\alpha = 2$, where \eqref{eq:inner-gauss-formula} is replaced by its degenerate limit $(\min(1, e^\nu) - e^x)_+$) yields \eqref{eq:hw1-1d} and \eqref{eq:hw2-2d}.
+For (a) and (b), note that if $\max_{j \in J_m^{(r)}} X_\alpha(j\delta) \ge 0$, then $\max_{j \in J_m^{(r)}} A_j = 1 \ge A_m$, so the positive part vanishes identically. Conditioning on $X_\alpha((m-1)\delta)$ for $r = 1$ (or on $\mathbf{X}_{12}$ for $r = 2$, noting $\mathbf{C}_{12}$ is positive definite for $\alpha \in \oointerval{0}{2}$ and $\sigma_r = 0$ at $\alpha = 2$, where \eqref{eq:inner-gauss-formula} is replaced by its degenerate limit $(\min(1, e^\nu) - e^x)_+$) yields \eqref{eq:hw1-1d} and \eqref{eq:hw2-2d}.
 \end{proof}
 
 Assembling Propositions~\ref{prop:telescoping} and~\ref{prop:cond-exp} with the Hunter--Worsley record-increment decomposition now yields Theorem~\ref{thm:lb-hw}.
@@ -754,7 +814,7 @@ Set $\overline{A}_n \triangleq \max_{1 \le j \le n} A_j$ for $n \ge 1$. Telescop
 \[
 \overline{A}_K = A_1 + \sum_{m=2}^K (A_m - \overline{A}_{m-1})_+ \qquad \text{for every } K \ge 2.
 \]
-For every $m \ge 2$, any subset $J_m \subset \{1, \dots, m - 1\}$ satisfies $\overline{A}_{m-1} \ge \max_{j \in J_m} A_j$, and hence $(A_m - \overline{A}_{m-1})_+ \le (A_m - \max_{j \in J_m} A_j)_+$. For $r=1$, this is the bound of Hunter \cite{Hunter1976} and Worsley \cite{Worsley1982} on the probability of a union, applied to the events $\{A_m>x\}$ and integrated over $x\in(0,1)$. Taking $J_m = J_m^{(r)}$ for $2 \le m \le N$ and bounding $(A_m - \overline{A}_{m-1})_+ \le A_m$ for $m > N$, then taking expectations and letting $K \to \infty$ by monotone convergence, we obtain
+For every $m \ge 2$, any subset $J_m \subset \{1, \dots, m - 1\}$ satisfies $\overline{A}_{m-1} \ge \max_{j \in J_m} A_j$, and hence $(A_m - \overline{A}_{m-1})_+ \le (A_m - \max_{j \in J_m} A_j)_+$. For $r=1$, this is the bound of Hunter \cite{Hunter1976} and Worsley \cite{Worsley1982} on the probability of a union, applied to the events $\{A_m>x\}$ and integrated over $x\in\oointerval{0}{1}$. Taking $J_m = J_m^{(r)}$ for $2 \le m \le N$ and bounding $(A_m - \overline{A}_{m-1})_+ \le A_m$ for $m > N$, then taking expectations and letting $K \to \infty$ by monotone convergence, we obtain
 \begin{equation}\label{eq:hw-proof-sum}
 \EE\!\left[\sup_{m \ge 1} A_m\right] \le \EE[A_1] + \sum_{m=2}^N \EE\!\left[\Bigl(A_m - \max_{j \in J_m^{(r)}} A_j\Bigr)_{\!+}\right] + \sum_{m=N+1}^\infty \EE[A_m].
 \end{equation}
@@ -762,7 +822,7 @@ For any $t > 0$, writing $X_\alpha(t) = \sqrt{2}\,t^{\alpha/2} Z - t^\alpha$ wit
 \[
 \EE\!\left[\min\bigl(1, e^{X_\alpha(t)}\bigr)\right] = \PP\!\left(Z \ge \frac{t^{\alpha/2}}{\sqrt{2}}\right) + \EE\!\left[e^{\sqrt{2}\,t^{\alpha/2} Z - t^\alpha}\ind{Z < t^{\alpha/2}/\sqrt{2}}\right] = 2\bar{\Phi}\!\left(\frac{t^{\alpha/2}}{\sqrt{2}}\right),
 \]
-where the second expectation equals $\PP(Z + \sqrt{2}\,t^{\alpha/2} < t^{\alpha/2}/\sqrt{2}) = \bar{\Phi}(t^{\alpha/2}/\sqrt{2})$ by completing the square. In particular, $1 - \EE[A_1] = 1 - 2\bar{\Phi}(\delta^{\alpha/2}/\sqrt{2}) = 2\Phi(\delta^{\alpha/2}/\sqrt{2}) - 1$. Furthermore, since $t \mapsto 2\bar{\Phi}(t^{\alpha/2}/\sqrt{2})$ is strictly decreasing on $(0, \infty)$,
+where the second expectation equals $\PP(Z + \sqrt{2}\,t^{\alpha/2} < t^{\alpha/2}/\sqrt{2}) = \bar{\Phi}(t^{\alpha/2}/\sqrt{2})$ by completing the square. In particular, $1 - \EE[A_1] = 1 - 2\bar{\Phi}(\delta^{\alpha/2}/\sqrt{2}) = 2\Phi(\delta^{\alpha/2}/\sqrt{2}) - 1$. Furthermore, since $t \mapsto 2\bar{\Phi}(t^{\alpha/2}/\sqrt{2})$ is strictly decreasing on $\oointerval{0}{\infty}$,
 \[
 \sum_{m=N+1}^\infty \EE[A_m] = \sum_{m=N+1}^\infty 2\bar{\Phi}\!\left(\frac{(m\delta)^{\alpha/2}}{\sqrt{2}}\right) \le \frac{2}{\delta}\int_{N\delta}^\infty \bar{\Phi}\!\left(\frac{t^{\alpha/2}}{\sqrt{2}}\right)\dd t = \delta\,R_{N, \delta}(\alpha).
 \]
@@ -849,23 +909,23 @@ For every $\alpha \in [1, 2]$:
 \end{lemma}
 
 \begin{proof}
-For (i), let $f(\alpha) \triangleq \alpha - 4 + 4\cdot 2^{1 - \alpha}$ on $[1, 2]$. Then $f''(\alpha) = 4(\log 2)^2 2^{1 - \alpha} > 0$, so $f$ is strictly convex on $[1, 2]$. Since $f(2) = 0$ and $f'(2) = 1 - 2\log 2 \approx -0.3863 < 0$, $f$ is strictly decreasing in a left neighborhood of $2$, and convexity implies $f(\alpha) > f(2) + f'(2)(\alpha - 2) > 0$ for all $\alpha \in [1, 2)$.
+For (i), let $f(\alpha) \triangleq \alpha - 4 + 4\cdot 2^{1 - \alpha}$ on $[1, 2]$. Then $f''(\alpha) = 4(\log 2)^2 2^{1 - \alpha} > 0$, so $f$ is strictly convex on $[1, 2]$. Since $f(2) = 0$ and $f'(2) = 1 - 2\log 2 \approx -0.3863 < 0$, $f$ is strictly decreasing in a left neighborhood of $2$, and convexity implies $f(\alpha) > f(2) + f'(2)(\alpha - 2) > 0$ for all $\alpha \in \cointerval{1}{2}$.
 
-For (ii), the cases $\alpha = 1$ and $\alpha = 2$ hold with equality for all $x \in [0, 1]$. Fix $\alpha \in (1, 2)$ and define
+For (ii), the cases $\alpha = 1$ and $\alpha = 2$ hold with equality for all $x \in [0, 1]$. Fix $\alpha \in \oointerval{1}{2}$ and define
 \[
 g_\alpha(x) \triangleq 1 - x^\alpha - (1 - x)^\alpha - 4(1 - 2^{1 - \alpha})\,x(1 - x), \qquad x \in [0, 1].
 \]
-Note that $g_\alpha(1 - x) = g_\alpha(x)$, $g_\alpha(0) = g_\alpha(1/2) = g_\alpha(1) = 0$, and $g_\alpha'(1/2) = 0$ by symmetry. Differentiating twice on $(0, 1)$ gives
+Note that $g_\alpha(1 - x) = g_\alpha(x)$, $g_\alpha(0) = g_\alpha(1/2) = g_\alpha(1) = 0$, and $g_\alpha'(1/2) = 0$ by symmetry. Differentiating twice on $\oointerval{0}{1}$ gives
 \[
 g_\alpha''(x) = 8(1 - 2^{1 - \alpha}) - \alpha(\alpha - 1)\bigl(x^{\alpha - 2} + (1 - x)^{\alpha - 2}\bigr).
 \]
-Since $\alpha - 2 \in (-1, 0)$, the function $x \mapsto x^{\alpha - 2} + (1 - x)^{\alpha - 2}$ has strictly positive second derivative $(\alpha - 2)(\alpha - 3)(x^{\alpha - 4} + (1 - x)^{\alpha - 4}) > 0$, so $g_\alpha''$ is strictly increasing on $(0, 1/2]$ with $\lim_{x \downarrow 0} g_\alpha''(x) = -\infty$. At $x = 1/2$,
+Since $\alpha - 2 \in \oointerval{-1}{0}$, the function $x \mapsto x^{\alpha - 2} + (1 - x)^{\alpha - 2}$ has strictly positive second derivative $(\alpha - 2)(\alpha - 3)(x^{\alpha - 4} + (1 - x)^{\alpha - 4}) > 0$, so $g_\alpha''$ is strictly increasing on $\ocinterval{0}{1/2}$ with $\lim_{x \downarrow 0} g_\alpha''(x) = -\infty$. At $x = 1/2$,
 \[
 g_\alpha''(1/2) = 8(1 - 2^{1 - \alpha}) - 2\alpha(\alpha - 1)\,2^{2 - \alpha} = 2^{3 - \alpha}\bigl(2^\alpha - 2 - \alpha(\alpha - 1)\bigr).
 \]
-Set $p(\alpha) \triangleq 2^\alpha - 2 - \alpha(\alpha - 1)$ on $[1, 2]$. Then $p(1) = p(2) = 0$, and $p''(\alpha) = (\log 2)^2 2^\alpha - 2 \le 4(\log 2)^2 - 2 \approx -0.0782 < 0$ on $[1, 2]$, so $p$ is strictly concave on $[1, 2]$ and hence $p(\alpha) > 0$ for all $\alpha \in (1, 2)$. Consequently $g_\alpha''(1/2) > 0$.
+Set $p(\alpha) \triangleq 2^\alpha - 2 - \alpha(\alpha - 1)$ on $[1, 2]$. Then $p(1) = p(2) = 0$, and $p''(\alpha) = (\log 2)^2 2^\alpha - 2 \le 4(\log 2)^2 - 2 \approx -0.0782 < 0$ on $[1, 2]$, so $p$ is strictly concave on $[1, 2]$ and hence $p(\alpha) > 0$ for all $\alpha \in \oointerval{1}{2}$. Consequently $g_\alpha''(1/2) > 0$.
 
-Therefore $g_\alpha''$ has a unique zero $x_* \in (0, 1/2)$, being negative on $(0, x_*)$ and positive on $(x_*, 1/2]$. Hence $g_\alpha'$ is strictly decreasing on $(0, x_*)$ and strictly increasing on $(x_*, 1/2]$. Because $\lim_{x \downarrow 0} g_\alpha'(x) = \alpha - 4(1 - 2^{1 - \alpha}) > 0$ by part~(i) and $g_\alpha'(1/2) = 0$, it follows that $g_\alpha'$ changes sign exactly once on $(0, 1/2)$, from positive to negative. Thus $g_\alpha$ increases from $g_\alpha(0) = 0$ to a unique maximum on $(0, 1/2)$ and then decreases to $g_\alpha(1/2) = 0$, proving $g_\alpha(x) \ge 0$ on $[0, 1/2]$ and by symmetry on $[0, 1]$.
+Therefore $g_\alpha''$ has a unique zero $x_* \in \oointerval{0}{1/2}$, being negative on $\oointerval{0}{x_*}$ and positive on $(x_*, 1/2]$. Hence $g_\alpha'$ is strictly decreasing on $\oointerval{0}{x_*}$ and strictly increasing on $(x_*, 1/2]$. Because $\lim_{x \downarrow 0} g_\alpha'(x) = \alpha - 4(1 - 2^{1 - \alpha}) > 0$ by part~(i) and $g_\alpha'(1/2) = 0$, it follows that $g_\alpha'$ changes sign exactly once on $\oointerval{0}{1/2}$, from positive to negative. Thus $g_\alpha$ increases from $g_\alpha(0) = 0$ to a unique maximum on $\oointerval{0}{1/2}$ and then decreases to $g_\alpha(1/2) = 0$, proving $g_\alpha(x) \ge 0$ on $[0, 1/2]$ and by symmetry on $[0, 1]$.
 \end{proof}
 
 With Lemma~\ref{lem:slepian-2c} in hand, we verify the covariance comparison and establish all three assertions of Theorem~\ref{thm:lb-2c}.
@@ -873,11 +933,11 @@ With Lemma~\ref{lem:slepian-2c} in hand, we verify the covariance comparison and
 \begin{proof}[Proof of Theorem~\ref{thm:lb-2c}]
 Fix $\alpha \in [1, 2]$ and $L > 0$, and recall $\rho_{\alpha, L}^2 L^{2 - \alpha} = 2(1 - 2^{1 - \alpha})$ from \eqref{eq:def-rho-2c}.
 
-\emph{1. Monotonicity of $v$ and Slepian covariance inequality.} For $t \in (0, L)$,
+\emph{1. Monotonicity of $v$ and Slepian covariance inequality.} For $t \in \oointerval{0}{L}$,
 \[
 v'(t) = \alpha t^{\alpha - 1} - 2\rho_{\alpha, L}^2 t = t^{\alpha - 1}\bigl(\alpha - 2\rho_{\alpha, L}^2 t^{2 - \alpha}\bigr) \ge t^{\alpha - 1}\bigl(\alpha - 4(1 - 2^{1 - \alpha})\bigr) \ge 0
 \]
-by Lemma~\ref{lem:slepian-2c}(i). For $t > L$, $v'(t) = \alpha t^{\alpha - 1} > 0$. Since $v$ is continuous at $L$ with $v(0) = 0$, $v$ is nondecreasing on $[0, \infty)$ and $Y_{\alpha, L}(t) = c(t)Z_0 + \widetilde{B}_1(v(t))$ is well-defined with $\Var(Y_{\alpha, L}(t)) = c(t)^2 + v(t) = t^\alpha$.
+by Lemma~\ref{lem:slepian-2c}(i). For $t > L$, $v'(t) = \alpha t^{\alpha - 1} > 0$. Since $v$ is continuous at $L$ with $v(0) = 0$, $v$ is nondecreasing on $\cointerval{0}{\infty}$ and $Y_{\alpha, L}(t) = c(t)Z_0 + \widetilde{B}_1(v(t))$ is well-defined with $\Var(Y_{\alpha, L}(t)) = c(t)^2 + v(t) = t^\alpha$.
 
 Let $0 \le s \le t < \infty$. Because $v$ is nondecreasing, $\Cov(Y_{\alpha, L}(s), Y_{\alpha, L}(t)) = c(s)c(t) + v(s) = s^\alpha + c(s)(c(t) - c(s))$. The desired inequality $\Cov(Y_{\alpha, L}(s), Y_{\alpha, L}(t)) \le \Cov(B_\alpha(s), B_\alpha(t)) = \frac{1}{2}(s^\alpha + t^\alpha - (t - s)^\alpha)$ is equivalent to
 \begin{equation}\label{eq:2c-slepian-equiv}
@@ -893,13 +953,13 @@ c(s)\bigl(c(t) - c(s)\bigr)&= \rho_{\alpha,L}^2 t^2x(1-x)
 &=2(1-2^{1-\alpha})t^\alpha x(1-x)\le \frac{t^\alpha}{2}\bigl(1-x^\alpha-(1-x)^\alpha\bigr)
 \end{align*}
 by Lemma~\ref{lem:slepian-2c}(ii).
-\item \emph{Case 3: $0 \le s < L < t$.} By Case~2 applied to $(s, L)$ and the monotonicity of $y \mapsto y^\alpha - (y - s)^\alpha$ on $[s, \infty)$ (whose derivative $\alpha(y^{\alpha - 1} - (y - s)^{\alpha - 1}) \ge 0$ for $\alpha \ge 1$),
+\item \emph{Case 3: $0 \le s < L < t$.} By Case~2 applied to $(s, L)$ and the monotonicity of $y \mapsto y^\alpha - (y - s)^\alpha$ on $\cointerval{s}{\infty}$ (whose derivative $\alpha(y^{\alpha - 1} - (y - s)^{\alpha - 1}) \ge 0$ for $\alpha \ge 1$),
 \[
 c(s)\bigl(c(t) - c(s)\bigr) = c(s)\bigl(c(L) - c(s)\bigr) \le \frac{1}{2}\bigl(L^\alpha - s^\alpha - (L - s)^\alpha\bigr) \le \frac{1}{2}\bigl(t^\alpha - s^\alpha - (t - s)^\alpha\bigr).
 \]
 \end{itemize}
 
-\emph{2. Proof of (a) and (b).} Since $\widetilde{X}_{\alpha, L}(m\delta)$ and $X_\alpha(m\delta)$ have identical means $-(m\delta)^\alpha$ and identical variances $2(m\delta)^\alpha$, while $\Cov(\widetilde{X}_{\alpha, L}(j\delta), \widetilde{X}_{\alpha, L}(k\delta)) \le \Cov(X_\alpha(j\delta), X_\alpha(k\delta))$ for all $j, k \ge 1$, Slepian's inequality \cite{Slepian1962} yields $\PP(\sup_{1 \le m \le K} X_\alpha(m\delta) \le x) \ge \PP(\sup_{1 \le m \le K} \widetilde{X}_{\alpha, L}(m\delta) \le x)$ for every $K \ge 1$ and $x \in \R$. Letting $K \to \infty$ and integrating against $e^x \dd x$ over $x \in (-\infty, 0]$ (using $\EE[(1 - e^V)_+] = \int_{-\infty}^0 e^x \PP(V \le x)\dd x$ for any real random variable $V$) together with Proposition~\ref{prop:telescoping} proves \eqref{eq:lb-2c-main}.
+\emph{2. Proof of (a) and (b).} Since $\widetilde{X}_{\alpha, L}(m\delta)$ and $X_\alpha(m\delta)$ have identical means $-(m\delta)^\alpha$ and identical variances $2(m\delta)^\alpha$, while $\Cov(\widetilde{X}_{\alpha, L}(j\delta), \widetilde{X}_{\alpha, L}(k\delta)) \le \Cov(X_\alpha(j\delta), X_\alpha(k\delta))$ for all $j, k \ge 1$, Slepian's inequality \cite{Slepian1962} yields $\PP(\sup_{1 \le m \le K} X_\alpha(m\delta) \le x) \ge \PP(\sup_{1 \le m \le K} \widetilde{X}_{\alpha, L}(m\delta) \le x)$ for every $K \ge 1$ and $x \in \R$. Letting $K \to \infty$ and integrating against $e^x \dd x$ over $x \in \ocinterval{-\infty}{0}$ (using $\EE[(1 - e^V)_+] = \int_{-\infty}^0 e^x \PP(V \le x)\dd x$ for any real random variable $V$) together with Proposition~\ref{prop:telescoping} proves \eqref{eq:lb-2c-main}.
 
 For (b), fix $M \ge \lceil L/\delta \rceil$. Since $c(m\delta) = c(L)$ is constant for all $m \ge M$, conditional on $Z_0 = z$ we have for every $m \ge M$:
 \[
@@ -914,15 +974,15 @@ Because the Brownian increment process $(\widetilde{B}_1(v(M\delta) + u) - \wide
 \end{align*}
 Integrating over $Z_0 \sim \mathcal{N}(0, 1)$ gives \eqref{eq:lb-2c-dp}.
 
-\emph{3. Proof of (c).} At $\alpha = 1$, $\rho_{1, L} = 0$, so $Y_{1, L}(t) = \widetilde{B}_1(t)$ coincides in distribution with $B_1(t)$ for every $L > 0$. Thus $\underline{\cH}_1^{\mathrm{2C}}(\delta, L) = \cH_1^\delta$, which tends to $\cH_1 = 1$ as $\delta \downarrow 0$ \cite{BisewskiJasnovidov2025}. At $\alpha = 2$, $\rho_{2, L} = 1$, so $v(t) = 0$ on $[0, L]$ and $Y_{2, L}(t) = t Z_0$ on $[0, L]$. Letting $L \to \infty$ first (for fixed $\delta > 0$) gives $\widetilde{X}_{2, L}(m\delta) \to \sqrt{2}\,m\delta Z_0 - m^2\delta^2 = X_2(m\delta)$ for every $m \ge 1$. Moreover, on $[L, \infty)$ we have $\sup_{m \ge \lceil L/\delta\rceil} \widetilde{X}_{2, L}(m\delta) \le \sqrt{2}\,L Z_0 - L^2 + \mathcal{E}_1$, where the same $\mathcal E_1=\sup_{u\ge0}(\sqrt{2}\,\widetilde B_1(u)-u)$ works for all $L$ because $v(L)=0$ when $\alpha=2$. This upper bound tends to $-\infty$ almost surely. Dominated convergence yields $\lim_{L \to \infty} \underline{\cH}_2^{\mathrm{2C}}(\delta, L) = \cH_2^\delta$. Letting $\delta \downarrow 0$ gives $\cH_2 = 1/\sqrt{\pi}$.
+\emph{3. Proof of (c).} At $\alpha = 1$, $\rho_{1, L} = 0$, so $Y_{1, L}(t) = \widetilde{B}_1(t)$ coincides in distribution with $B_1(t)$ for every $L > 0$. Thus $\underline{\cH}_1^{\mathrm{2C}}(\delta, L) = \cH_1^\delta$, which tends to $\cH_1 = 1$ as $\delta \downarrow 0$ \cite{BisewskiJasnovidov2025}. At $\alpha = 2$, $\rho_{2, L} = 1$, so $v(t) = 0$ on $[0, L]$ and $Y_{2, L}(t) = t Z_0$ on $[0, L]$. Letting $L \to \infty$ first (for fixed $\delta > 0$) gives $\widetilde{X}_{2, L}(m\delta) \to \sqrt{2}\,m\delta Z_0 - m^2\delta^2 = X_2(m\delta)$ for every $m \ge 1$. Moreover, on $\cointerval{L}{\infty}$ we have $\sup_{m \ge \lceil L/\delta\rceil} \widetilde{X}_{2, L}(m\delta) \le \sqrt{2}\,L Z_0 - L^2 + \mathcal{E}_1$, where the same $\mathcal E_1=\sup_{u\ge0}(\sqrt{2}\,\widetilde B_1(u)-u)$ works for all $L$ because $v(L)=0$ when $\alpha=2$. This upper bound tends to $-\infty$ almost surely. Dominated convergence yields $\lim_{L \to \infty} \underline{\cH}_2^{\mathrm{2C}}(\delta, L) = \cH_2^\delta$. Letting $\delta \downarrow 0$ gives $\cH_2 = 1/\sqrt{\pi}$.
 \end{proof}
 
-\section{\texorpdfstring{Upper Bounds for $\alpha \in (0, 1]$}{Upper Bounds for alpha in (0,1]}}\label{sec:alpha-le-1}
+\section{\texorpdfstring{Upper Bounds for $\alpha \in \ocinterval{0}{1}$}{Upper Bounds for alpha in ]0, 1]}}\label{sec:alpha-le-1}
 
-When $\alpha \in (0, 1]$, the variogram $|h|^\alpha$ is concave in $|h|$ and grows faster than $|h|$ near zero, ruling out any majorization of the form $\lambda|h| + \mu h^2$ and hence the comparison framework of Sections~\ref{sec:gaussian-comparison}--\ref{sec:parabolic-airy}. We instead pair the subadditivity of $T \mapsto \cH_\alpha(T) - 1$ with Vitale's exponential Wills inequality \cite{Vitale1996} to bound $\cH_\alpha$ via $\mathfrak{m}_\alpha = \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$, and control $\mathfrak{m}_\alpha$ by centering $B_\alpha$ at $t = 1/2$ and applying Gaussian concentration across a uniform partition of $[0, 1]$. This proves Proposition~\ref{prop:alpha-le-1}.
+When $\alpha \in \ocinterval{0}{1}$, the variogram $|h|^\alpha$ is concave in $|h|$ and grows faster than $|h|$ near zero, ruling out any majorization of the form $\lambda|h| + \mu h^2$ and hence the comparison framework of Sections~\ref{sec:gaussian-comparison}--\ref{sec:parabolic-airy}. We instead pair the subadditivity of $T \mapsto \cH_\alpha(T) - 1$ with Vitale's exponential Wills inequality \cite{Vitale1996} to bound $\cH_\alpha$ via $\mathfrak{m}_\alpha = \EE[\sup_{t \in [0, 1]} B_\alpha(t)]$, and control $\mathfrak{m}_\alpha$ by centering $B_\alpha$ at $t = 1/2$ and applying Gaussian concentration across a uniform partition of $[0, 1]$. This proves Proposition~\ref{prop:alpha-le-1}.
 
 \begin{proof}[Proof of Proposition~\ref{prop:alpha-le-1}]
-\emph{Part~(a).} First we verify that $T \mapsto \cH_\alpha(T) - 1$ is subadditive on $(0, \infty)$ for every $\alpha \in (0, 2]$. Let $T_1, T_2 > 0$ and write $M(T_1) \triangleq \sup_{t \in [0, T_1]} e^{X_\alpha(t)}$ and $\widetilde{M}(T_2) \triangleq \sup_{s \in [0, T_2]} e^{X_\alpha(T_1 + s) - X_\alpha(T_1)}$. Since $M(T_1) \ge e^{X_\alpha(T_1)} > 0$ and $\widetilde{M}(T_2) \ge 1$, the elementary inequality $\max(x_1, x_2 x_3) \le x_1 + x_2(x_3 - 1)$ (valid for $x_1 \ge x_2 > 0$ and $x_3 \ge 1$) yields
+\emph{Part~(a).} First we verify that $T \mapsto \cH_\alpha(T) - 1$ is subadditive on $\oointerval{0}{\infty}$ for every $\alpha \in \ocinterval{0}{2}$. Let $T_1, T_2 > 0$ and write $M(T_1) \triangleq \sup_{t \in [0, T_1]} e^{X_\alpha(t)}$ and $\widetilde{M}(T_2) \triangleq \sup_{s \in [0, T_2]} e^{X_\alpha(T_1 + s) - X_\alpha(T_1)}$. Since $M(T_1) \ge e^{X_\alpha(T_1)} > 0$ and $\widetilde{M}(T_2) \ge 1$, the elementary inequality $\max(x_1, x_2 x_3) \le x_1 + x_2(x_3 - 1)$ (valid for $x_1 \ge x_2 > 0$ and $x_3 \ge 1$) yields
 \[
 \sup_{t \in [0, T_1 + T_2]} e^{X_\alpha(t)} = \max\bigl(M(T_1),\, e^{X_\alpha(T_1)}\widetilde{M}(T_2)\bigr) \le M(T_1) + e^{X_\alpha(T_1)}(\widetilde{M}(T_2) - 1).
 \]
@@ -937,7 +997,7 @@ By Vitale's inequality for the Wills functional \cite[Theorem~1]{Vitale1996} (se
 \]
 where the last equality uses self-similarity of $B_\alpha$. Substituting $x \triangleq \sqrt{2}\,\mathfrak{m}_\alpha\,T^{\alpha/2} > 0$ into $\cH_\alpha \le \inf_{T > 0} T^{-1}(\cH_\alpha(T) - 1)$ yields \eqref{eq:ub-vitale-sub}.
 
-\emph{Part~(b).} Fix $\alpha \in (0, 2]$ and an integer $m \ge 2$. Because $\EE[B_\alpha(1/2)] = 0$, shifting by the midpoint leaves the expected supremum unchanged:
+\emph{Part~(b).} Fix $\alpha \in \ocinterval{0}{2}$ and an integer $m \ge 2$. Because $\EE[B_\alpha(1/2)] = 0$, shifting by the midpoint leaves the expected supremum unchanged:
 \[
 \mathfrak{m}_\alpha = \EE\!\left[\sup_{t \in [0, 1]} \bigl(B_\alpha(t) - B_\alpha(1/2)\bigr)\right].
 \]
@@ -1003,7 +1063,7 @@ The dimensionless $O(\varepsilon)$ coefficient in \eqref{eq:airy-log-refinement}
 
 \subsection{Deterministic approximation to arbitrary accuracy}
 
-Whereas Theorems~\ref{thm:ub-main}--\ref{thm:lb-2c} provide low-dimensional analytic bounds with a positive gap at intermediate $\alpha \in (1, 2)$, combining a finite-window discrete enclosure with an explicit mesh-discretization bound yields a deterministic scheme that can approximate $\cH_\alpha$ to arbitrary precision without simulation.
+Whereas Theorems~\ref{thm:ub-main}--\ref{thm:lb-2c} provide low-dimensional analytic bounds with a positive gap at intermediate $\alpha \in \oointerval{1}{2}$, combining a finite-window discrete enclosure with an explicit mesh-discretization bound yields a deterministic scheme that can approximate $\cH_\alpha$ to arbitrary precision without simulation.
 
 For $N\ge1$, define $p_{N,\delta}\triangleq\PP(X_\alpha(j\delta)\le0\text{ for }0<|j|\le N)$. The two-sided lattice identity \cite[Proposition~4]{DiekerYakir2014} yields the enclosure
 \begin{equation}\label{eq:lattice-window}
@@ -1040,12 +1100,12 @@ We next record two direct transfers of our certified bounds to Gaussian extreme-
 \]
 Any certified interval $[L,U]$ for $\cH_\alpha$ therefore places the asymptotic tail coefficient in $[T a^{1/\alpha}L,T a^{1/\alpha}U]$, with multiplicative uncertainty $U/L$ (while converting this asymptotic statement into a finite-threshold probability bound naturally also requires controlling the remainder in Pickands' approximation).
 
-Second, the finite-horizon estimates of Theorem~\ref{thm:ub-main}(c) transfer directly to Piterbarg constants. For $b>0$, set $\mathcal P_\alpha^{b,I}\triangleq\EE[\sup_{t\in I}e^{X_\alpha(t)-b|t|^\alpha}]$, where $I=[0,\infty)$ ($d=1$) or $I=\R$ ($d=2$), and choose any certified lower bound $L\le\cH_\alpha$. For $1<\alpha<2$, let $C\triangleq\sqrt{\mu/\pi}\,F(\kappa)$ and $D\triangleq\EE[e^{M_+(\kappa)}]$ at any fixed contact length $\gamma>0$. Then
+Second, the finite-horizon estimates of Theorem~\ref{thm:ub-main}(c) transfer directly to Piterbarg constants. For $b>0$, set $\mathcal P_\alpha^{b,I}\triangleq\EE[\sup_{t\in I}e^{X_\alpha(t)-b|t|^\alpha}]$, where $I=\cointerval{0}{\infty}$ ($d=1$) or $I=\R$ ($d=2$), and choose any certified lower bound $L\le\cH_\alpha$. For $1<\alpha<2$, let $C\triangleq\sqrt{\mu/\pi}\,F(\kappa)$ and $D\triangleq\EE[e^{M_+(\kappa)}]$ at any fixed contact length $\gamma>0$. Then
 \begin{equation}\label{eq:piterbarg-transfer}
  \sup_{T>0} e^{-bT^\alpha}(1+dTL)
  \ \le\ \mathcal P_\alpha^{b,I}\ \le\ D+dC\,b^{-1/\alpha}\Gamma(1+1/\alpha).
 \end{equation}
-For the left inequality, restrict the supremum to $I\cap[-T,T]$ and use $\cH_\alpha(dT)\ge1+dT\cH_\alpha$, noting that exponential tilting at the left endpoint identifies the expected spectral maximum on $I\cap[-T,T]$ with $\cH_\alpha(dT)$. For the right inequality, write $e^{-b|t|^\alpha}=\int_{|t|}^\infty b\alpha s^{\alpha-1}e^{-bs^\alpha}\dd s$, move the supremum inside the integral, and apply $\cH_\alpha(ds)\le Cds+D$ from \eqref{eq:ub-HT-Hdelta}. Both $C$ and $D$ may be bounded without special functions via Proposition~\ref{prop:F-elem}, since $D\le F(\kappa)$; in the one-sided case $I=[0,\infty)$, one can also intersect \eqref{eq:piterbarg-transfer} with the monotonicity bounds of \cite[Corollary~2(ii)]{BisewskiDebickiRolski2022a}.
+For the left inequality, restrict the supremum to $I\cap[-T,T]$ and use $\cH_\alpha(dT)\ge1+dT\cH_\alpha$, noting that exponential tilting at the left endpoint identifies the expected spectral maximum on $I\cap[-T,T]$ with $\cH_\alpha(dT)$. For the right inequality, write $e^{-b|t|^\alpha}=\int_{|t|}^\infty b\alpha s^{\alpha-1}e^{-bs^\alpha}\dd s$, move the supremum inside the integral, and apply $\cH_\alpha(ds)\le Cds+D$ from \eqref{eq:ub-HT-Hdelta}. Both $C$ and $D$ may be bounded without special functions via Proposition~\ref{prop:F-elem}, since $D\le F(\kappa)$; in the one-sided case $I=\cointerval{0}{\infty}$, one can also intersect \eqref{eq:piterbarg-transfer} with the monotonicity bounds of \cite[Corollary~2(ii)]{BisewskiDebickiRolski2022a}.
 
 \subsection{Known endpoint values}
 
@@ -1062,13 +1122,13 @@ Quantity & $\alpha=1$ & $\alpha=2$ \\
 $\cH_\alpha$ & $1$ & $1/\sqrt\pi$ \\
 $\cH_\alpha(T)$ & $(T+2)\Phi(\sqrt{T/2})+\sqrt{2T}\phi(\sqrt{T/2})$ & $1+T/\sqrt\pi$ \\
 $\cH_\alpha^\delta$ & $\delta^{-1}\exp(-2\sum_{k\ge1}\bar\Phi(\sqrt{k\delta/2})/k)$ & $\delta^{-1}(2\Phi(\delta/\sqrt2)-1)$ \\
-$\mathcal P_\alpha^{b,[0,\infty)}$ & $(1+b)/b$ & $\tfrac12(1+\sqrt{(1+b)/b})$ \\
+$\mathcal P_\alpha^{b,\cointerval{0}{\infty}}$ & $(1+b)/b$ & $\tfrac12(1+\sqrt{(1+b)/b})$ \\
 $\mathcal P_\alpha^{b,\R}$ & $2(1+b)^2/[b(1+2b)]$ & $\sqrt{(1+b)/b}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The Piterbarg entries in Table~\ref{tab:exact-values} follow directly from the endpoint structure of $X_\alpha$: at $\alpha = 1$, the one-sided supremum $\sup_{t \ge 0}(\sqrt{2}\,B_1(t) - (1 + b)t)$ is $\mathrm{Exp}(1 + b)$ and independence of the two half-lines gives the two-sided formula, while at $\alpha = 2$, maximizing $\sqrt{2}\,t Z_0 - (1 + b)t^2$ yields $Z_0^2/[2(1 + b)]$ on $\R$ and $(Z_0)_+^2/[2(1 + b)]$ on $[0, \infty)$. Together with the Airy evaluation of Theorem~\ref{thm:ub-main} and the discrete schemes of Sections~\ref{sec:hw-lower}--\ref{sec:consequences}, these benchmarks anchor the certified enclosures across $(0, 2]$.
+The Piterbarg entries in Table~\ref{tab:exact-values} follow directly from the endpoint structure of $X_\alpha$: at $\alpha = 1$, the one-sided supremum $\sup_{t \ge 0}(\sqrt{2}\,B_1(t) - (1 + b)t)$ is $\mathrm{Exp}(1 + b)$ and independence of the two half-lines gives the two-sided formula, while at $\alpha = 2$, maximizing $\sqrt{2}\,t Z_0 - (1 + b)t^2$ yields $Z_0^2/[2(1 + b)]$ on $\R$ and $(Z_0)_+^2/[2(1 + b)]$ on $\cointerval{0}{\infty}$. Together with the Airy evaluation of Theorem~\ref{thm:ub-main} and the discrete schemes of Sections~\ref{sec:hw-lower}--\ref{sec:consequences}, these benchmarks anchor the certified enclosures across $(0, 2]$.
 
 \section*{Declarations}
 
