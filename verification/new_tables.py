@@ -49,6 +49,10 @@ def rows_known():
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
+def ratio(u, l):
+    return "1.000" if float(u) - float(l) < 2e-5 else f"{np.ceil(1e3 * float(u) / float(l) - 1e-9) / 1e3:.3f}"   # rounded up
+
+
 def rows_bounds():
     old = read("bounds.csv")
     head = old[0]
@@ -58,7 +62,7 @@ def rows_bounds():
         a = d["alpha"]
         L, U = max(d["lower"], low.get(a, "0")), min(d["upper"], upp.get(a, "9"))
         out.append(" & ".join(f"${x}$" for x in (a, d["michna"], L, U, d["timechange"], d["dk_product"],
-                                                 f"{float(U) / float(L):.3f}")) + r" \\")
+                                                 ratio(U, L))) + r" \\")
     (PAPER / "tables" / "bounds-rows.tex").write_text("\n".join(out) + "\n\\bottomrule\n", encoding="utf-8")
 
 
@@ -80,51 +84,47 @@ def rows_simulation():
 def figure_known():
     k = read("known-values.csv")
     val = lambda s: float(s) if s else np.nan
-    alpha, lower, upper, dy, lo, hi = np.array([[val(x) for x in r] for r in k[1:]]).T
-    for i, a in enumerate(alpha):
-        key = f"{a:.3f}"
-        lower[i] = max(lower[i], float(low.get(key, 0)))
-        upper[i] = min(upper[i], float(upp.get(key, 1e9)))
-    ends = ([1, 2], [1, np.pi ** -.5])
+    a, L, U, D, _, _ = np.array([[val(x) for x in r] for r in k[1:]]).T
+    for i, x in enumerate(a):
+        L[i] = max(L[i], float(low.get(f"{x:.3f}", 0)))
+        U[i] = min(U[i], float(upp.get(f"{x:.3f}", 1e9)))
+    blue, orange = "#1f5fa8", "#c8590b"
 
-    def draw(ax, x, marks=4, ms=8):
-        for part in (alpha < 1, alpha >= 1):
-            ax.fill_between(alpha[part], lower[part], upper[part], color=BLUE, alpha=.13, lw=0,
-                            label="Proved bounds" if part[-1] else None)
-            for y in (lower, upper):
-                ax.plot(alpha[part], y[part], color=BLUE, lw=1.1)
-        ax.plot(x, 1 / gamma(1 / x), color=ORANGE, lw=1.6, ls=(0, (4, 2)), label=r"$1/\Gamma(1/\alpha)$")
-        ok = ~np.isnan(lo)
-        ax.errorbar(alpha[ok], dy[ok], [(dy - lo)[ok], (hi - dy)[ok]], fmt="o", color=INK, ms=marks - .6,
-                    elinewidth=.9, capsize=1.8, label="Simulation, with interval")
-        ax.plot(alpha[alpha < 1], dy[alpha < 1], "o", mfc="white", mec=INK, ms=marks, label="Simulation, no interval")
-        ax.plot(*ends, "D", color=AQUA, mec="white", ms=ms, zorder=2.5 if ms < 8 else 6, label="Exact value")
-        ax.grid(axis="y", color="#e4e4e4", lw=.6)
+    def draw(ax, x, s, ms=4):
+        ax.plot(a[s], U[s], "v-", color=blue, ms=ms, lw=.5, label="proved upper bound")
+        ax.plot(a[s], L[s], "^-", color=blue, ms=ms, lw=.5, mfc="w", label="proved lower bound")
+        ax.plot(x, 1 / gamma(1 / x), color=orange, lw=1.5, ls=(0, (5, 2)), label=r"$1/\Gamma(1/\alpha)$")
+        ax.plot(a[s], D[s], "o", color="k", ms=2.6, label="simulation (Dieker and Yakir)")
+        ax.grid(color=".93")
         ax.set_axisbelow(True)
         ax.set_xlabel(r"$\alpha$")
 
-    fig, ((a, b), (c, d)) = plt.subplots(2, 2, figsize=(7.2, 6.1), layout="constrained")
-    draw(a, np.linspace(1, 2, 300))
-    a.set(ylim=(.5, 1.1), xlim=(.97, 2.03), ylabel=r"$\mathcal{H}_\alpha$", xticks=[1, 1.25, 1.5, 1.75, 2])
-    a.set_title(r"(a) $1\leq\alpha\leq2$", loc="left", fontsize=10)
-    draw(b, np.linspace(1.74, 2, 200), ms=5.5)
-    b.set(xlim=(1.745, 2.005), ylim=(.555, .75), xticks=[1.75, 1.8, 1.85, 1.9, 1.95, 2])
-    b.set_title(r"(b) Near $\alpha=2$", loc="left", fontsize=10)
-    draw(c, np.linspace(.2, 2, 300), marks=3)
-    c.set(yscale="log", ylim=(3e-6, 5e3), xlim=(.15, 2.05), ylabel=r"$\mathcal{H}_\alpha$ (log scale)",
-          yticks=[1e-4, 1e-2, 1, 1e2], xticks=[.2, .7, 1, 1.5, 2])
-    c.set_title(r"(c) $0.2\leq\alpha\leq2$", loc="left", fontsize=10)
-    keep = alpha >= 1
-    ratio = np.where((alpha == 1) | (alpha == 2), 1, upper / lower)
-    d.axhline(1, color="#b4b4b4", lw=.9)
-    d.plot(alpha[keep], ratio[keep], "o-", color=BLUE, ms=3.6, lw=1.4)
-    d.set(xlabel=r"$\alpha$", ylabel="upper / lower", ylim=(.96, 1.56), xticks=[1, 1.25, 1.5, 1.75, 2])
-    d.grid(axis="y", color="#e4e4e4", lw=.6)
-    d.set_title("(d) Ratio of the proved bounds", loc="left", fontsize=10)
-    fig.legend(*c.get_legend_handles_labels(), loc="outside lower center", ncols=3, frameon=False, fontsize=9)
+    fig, (p, q) = plt.subplots(1, 2, figsize=(7.2, 3.6), layout="constrained")
+    draw(p, np.linspace(1, 2, 300), a >= 1)
+    draw(q, np.linspace(1.72, 2, 200), a >= 1.7)
+    for z in (p, q):
+        z.plot([1, 2], [1, np.pi ** -.5], "D", color="k", mfc="w", ms=5, label="exact value")
+        z.axvline(1.76, color=".45", lw=.9, ls=":")
+    p.set(xlim=(.97, 2.03), ylim=(.5, 1.09), ylabel=r"$\mathcal{H}_\alpha$")
+    q.set(xlim=(1.735, 2.01), ylim=(.55, .75))
+    p.text(1.75, 1.05, "1.76", ha="right", fontsize=8.5)
+    q.text(1.765, .557, "1.76", fontsize=8.5)
+    p.set_title("(a)", fontsize=9.5)
+    q.set_title("(b)", fontsize=9.5)
+    fig.legend(*p.get_legend_handles_labels(), loc="outside lower center", ncols=3, frameon=False, fontsize=8.8)
     fig.savefig(PAPER / "figures" / "known-values.pdf")
     plt.close(fig)
-    print("max ratio on [1,2]:", np.nanmax(ratio[keep]), "at", alpha[keep][np.nanargmax(ratio[keep])])
+
+    fig, p = plt.subplots(figsize=(4.6, 3.2), layout="constrained")
+    draw(p, np.linspace(.2, 1, 200), a < 1)
+    p.set(yscale="log", ylabel=r"$\mathcal{H}_\alpha$ (log scale)")
+    p.plot([1], [1], "D", color="k", mfc="w", ms=5, label="exact value")
+    p.legend(frameon=False, fontsize=7.8)
+    fig.savefig(PAPER / "figures" / "small-alpha.pdf")
+    plt.close(fig)
+    keep = (a > 1) & (a < 2)
+    ratio = U[keep] / L[keep]
+    print("max ratio on ]1,2[:", ratio.max(), "at", a[keep][ratio.argmax()])
 
 
 def closed_form(alpha, a):
