@@ -47,7 +47,7 @@ is the exact leading coefficient in the high-level excursion probability $\mathr
 - **Lower bounds exact at both ends (Theorems 1.8 and 1.9).** A comparison with a random walk plus a random slope is exact at $\alpha=1$ and at $\alpha=2$. Proposition 1.10 treats $\alpha\le1$.
 - **Simulation with a discretization error of known sign (Theorem 1.11).** If the values on a grid are joined by independent Brownian bridges, the resulting constant is an upper bound for $\alpha\ge1$ and a lower bound for $\alpha\le1$. For $1\le\alpha\le2$, a simulation therefore gives a value on each side of $`\mathcal{H}_\alpha`$, up to the statistical error and an explicit remainder of at most $10^{-4}$.
 
-![Structure of the proofs (Figure 4 of the manuscript)](assets/proof-structure.png)
+![Structure of the proofs](assets/proof-structure.png)
 
 ## Illustration
 
@@ -57,19 +57,19 @@ is the exact leading coefficient in the high-level excursion probability $\mathr
 
 ![Bounds for small exponents](assets/small-alpha.png)
 
-> Figure 6 of the manuscript. The bounds for $\alpha\lt1$, on a logarithmic scale.
+> Figure 3 of the manuscript. The bounds for $\alpha\lt1$, on a logarithmic scale.
 
 ![Record increments on the grid](assets/record-increments.png)
 
-> Figure 3 of the manuscript. The idea of the lower bounds. A new record is compared with the running maximum. If only two earlier points are kept (circles), the increment can only become larger, and its expectation is an explicit Gaussian integral.
+> The idea of the lower bounds. A new record is compared with the running maximum. If only two earlier points are kept (circles), the increment can only become larger, and its expectation is an explicit Gaussian integral.
 
 ![Lower bounds of the difference between the Pickands constant and the former conjecture](assets/gamma-margin.png)
 
-> Figure 5 of the manuscript. Lower bounds of $`\mathcal{H}_\alpha-1/\Gamma(1/\alpha)`$. Solid: the seventeen certificates, each one extended to the right until the next one. Dashed: the closed-form bound near $2$.
+> Figure 2 of the manuscript. Lower bounds of $`\mathcal{H}_\alpha-1/\Gamma(1/\alpha)`$. Solid: the seventeen certificates, each one extended to the right until the next one. Dashed: the closed-form bound near $2$.
 
 ![One path of the interpolated process, and the simulated values on both sides](assets/bridge.png)
 
-> Figure 7 of the manuscript. (a) One path of the process interpolated by Brownian bridges between the grid values (dots). (b) Simulated values of the lower side (grid) and of the upper side (interpolation) as functions of the mesh, for $\alpha=1.5$ and $\alpha=1.9$. The shaded regions contain the constant up to the simulation error.
+> Figure 4 of the manuscript. (a) One path of the process interpolated by Brownian bridges between the grid values (dots). (b) Simulated values of the lower side (grid) and of the upper side (interpolation) as functions of the mesh, for $\alpha=1.5$ and $\alpha=1.9$. The shaded regions contain the constant up to the simulation error.
 
 ## Reproduce the checks
 
