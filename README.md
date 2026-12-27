@@ -15,7 +15,7 @@ The Pickands constant
   </picture>
 </p>
 
-is the leading coefficient in the tail of the maximum of a stationary Gaussian process, where $B_\alpha$ is a fractional Brownian motion with variance $|t|^\alpha$. Its exact value is known only at $\alpha=1$ ($\mathcal{H}_1=1$) and $\alpha=2$ ($\mathcal{H}_2=1/\sqrt{\pi}$). The [manuscript](paper/pickands-explicit-bounds.pdf) proves explicit, non-asymptotic lower and upper bounds at fixed $\alpha$, and evaluates them with rounding in the safe direction. This repository contains the [LaTeX source](paper/pickands-explicit-bounds.tex), the interval-arithmetic verification programs, and the scripts behind the tables and figures.
+is the exact leading coefficient in the high-level excursion probability $\mathrm{P}(\sup_{t\in[0,T]} G(t)>u) \sim \mathcal{H}_\alpha T u^{2/\alpha}\bar\Phi(u)$ of a stationary Gaussian process (and in Gaussian fluid-queue overflow asymptotics), where $B_\alpha$ is a fractional Brownian motion with variance $|t|^\alpha$. Its exact value is known only at $\alpha=1$ ($\mathcal{H}_1=1$) and $\alpha=2$ ($\mathcal{H}_2=1/\sqrt{\pi}$). The [manuscript](paper/pickands-explicit-bounds.pdf) proves explicit, non-asymptotic lower and upper bounds at fixed $\alpha$, evaluates them in outward-rounded ball arithmetic (narrowing the multiplicative uncertainty on Gaussian tail prefactors from factors of 5–19 in earlier literature down to at most 1.49 on $(1,2)$), and transfers them to finite-horizon Wills functionals and Piterbarg constants. This repository contains the [LaTeX source](paper/pickands-explicit-bounds.tex), the interval-arithmetic verification programs, and the scripts behind the tables and figures.
 
 ## Results
 
@@ -93,6 +93,12 @@ python new_tables.py              # tables and figures
 cd paper
 latexmk -pdf pickands-explicit-bounds.tex
 ```
+
+## Companion repositories
+
+- [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $\alpha\uparrow 2$.
+- [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact rough-limit asymptotics and freezing transitions as $\alpha\downarrow 0$.
+- [pickands-nonexistence](https://github.com/AdrienPortier/pickands-nonexistence): structural nonexistence of closed-form formulas for Pickands and Piterbarg constants.
 
 ## Citation
 
