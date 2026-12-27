@@ -94,11 +94,9 @@ cd paper
 latexmk -pdf pickands-explicit-bounds.tex
 ```
 
-## Companion repositories
+## Companion repository
 
 - [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $\alpha\uparrow 2$.
-- [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact rough-limit asymptotics and freezing transitions as $\alpha\downarrow 0$.
-- [pickands-nonexistence](https://github.com/AdrienPortier/pickands-nonexistence): structural nonexistence of closed-form formulas for Pickands and Piterbarg constants.
 
 ## Citation
 

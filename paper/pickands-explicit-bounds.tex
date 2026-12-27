@@ -497,7 +497,7 @@ On the lower side, explicit bounds have previously been limited to Michna's doub
 
 The monotonicity in Proposition~\ref{prop:monotone} is a consequence of the comparison principle for max-stable processes \cite[Theorem~3.1]{DebickiHashorva2020}. The use made of it here, which transports a lower bound from one exponent to an interval, appears to be new. For $\alpha\in[1,2]$, the time-change bound of \cite{BisewskiDebickiRolski2022a} is the one-cell case of Theorem~\ref{thm:bridge}(b). We found no earlier version of Theorem~\ref{thm:F-formula} or of Theorem~\ref{thm:bridge}.
 
-With respect to the conjectured identity $\cH_\alpha = 1/\Gamma(1/\alpha)$, previous work established its failure for sufficiently small $\alpha$ \cite{Harper2017} and gave strong Monte Carlo evidence against it on $\oointerval{1}{2}$ \cite{DiekerYakir2014}. The first-order expansion at $\alpha = 1$ of \cite{DelormeRossoWiese2017} agrees with $1/\Gamma(1/\alpha)$ at this order, so it does not decide the question. Theorem~\ref{cor:nonasymp-disproof} proves $\cH_\alpha > 1/\Gamma(1/\alpha)$ on the explicit interval $\cointerval{1.76}{2}$. Together with the companion papers \cite{PortierLog2026} (exact logarithmic asymptotics as $\alpha \uparrow 2$), \cite{PortierSmall2026} (exact small-$\alpha$ asymptotics showing $(\cH_\alpha\Gamma(1/\alpha))^\alpha \to e^2/2$ as $\alpha \downarrow 0$), and \cite{PortierNonex2026} (structural nonexistence of closed-form formulas for Pickands and Piterbarg constants), this clarifies why certified numerical enclosures and exact two-sided schemes such as Theorem~\ref{thm:bridge} are the natural substitute for closed-form expressions at intermediate exponents.
+With respect to the conjectured identity $\cH_\alpha = 1/\Gamma(1/\alpha)$, previous work established its failure for sufficiently small $\alpha$ \cite{Harper2017} and gave strong Monte Carlo evidence against it on $\oointerval{1}{2}$ \cite{DiekerYakir2014}. The first-order expansion at $\alpha = 1$ of \cite{DelormeRossoWiese2017} agrees with $1/\Gamma(1/\alpha)$ at this order, so it does not decide the question. Theorem~\ref{cor:nonasymp-disproof} proves $\cH_\alpha > 1/\Gamma(1/\alpha)$ on the explicit interval $\cointerval{1.76}{2}$, complementing the asymptotic refutation in a left neighborhood of $2$ established in \cite{PortierLog2026}. From a computational standpoint, whereas earlier work relied on simulating exact expectations and bounding mesh bias asymptotically \cite{DiekerYakir2014, BisewskiJasnovidov2025}, our bounds produce rigorous interval-arithmetic enclosures at fixed decimal inputs alongside exact two-sided Monte Carlo bracketing (Theorem~\ref{thm:bridge}).
 
 \begin{table}[!ht]
 \centering\small
@@ -1622,17 +1622,7 @@ On logarithmic concave measures and functions.
 \bibitem{PortierLog2026}
 Portier, A. (2026).
 Exact logarithmic asymptotics of Pickands and Piterbarg constants as $\alpha\uparrow2$.
-Companion manuscript.
-
-\bibitem{PortierSmall2026}
-Portier, A. (2026).
-Exact small-$\alpha$ asymptotics and freezing transitions for Pickands and Piterbarg constants.
-Companion manuscript.
-
-\bibitem{PortierNonex2026}
-Portier, A. (2026).
-Nonexistence of closed-form formulas for Pickands and Piterbarg constants.
-Companion manuscript.
+Preprint, \url{https://github.com/AdrienPortier/pickands-logarithmic-asymptotics}.
 
 \bibitem{Salminen1988}
 Salminen, P. (1988).
