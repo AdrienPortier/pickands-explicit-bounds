@@ -96,7 +96,7 @@ latexmk -pdf pickands-explicit-bounds.tex
 ## Companion repositories
 
 - [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $`\alpha\uparrow 2`$ ([Hexagon](https://hexagonmath.org/2612.09830v1)).
-- [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact logarithmic asymptotics as $`\alpha\downarrow0`$.
+- [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact logarithmic asymptotics as $`\alpha\downarrow0`$ ([Hexagon](https://hexagonmath.org/2612.09840v1)).
 - [pickands-nonexistence](https://github.com/AdrienPortier/pickands-nonexistence): nonexistence of closed-form formulas.
 
 ## Citation
