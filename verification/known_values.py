@@ -1,7 +1,7 @@
 """Table of known values of H_alpha: certified bounds next to the published simulation.
 
 Lower bounds come from the lattice comparison or from the Hunter-Worsley sums,
-upper bounds from the tangent bound (alpha > 1) or from Proposition 1.5 (alpha < 1).
+upper bounds from the tangent bound (alpha > 1) or from Proposition 1.10 (alpha < 1).
 All decimal inputs are fixed. Bounds are rounded outwards.
 """
 
@@ -43,7 +43,7 @@ ROUGH_UPPER = {
 
 
 def rough_upper(alpha):
-    """Smaller of Proposition 1.5 and of (21.23 alpha)^(1/alpha) (Borovkov et al., 2018)."""
+    """Smaller of Proposition 1.10 and of (21.23 alpha)^(1/alpha) (Borovkov et al., 2018)."""
     a = arb(alpha)
     published = (arb("21.23") * a) ** (1 / a)
     if alpha not in ROUGH_UPPER:

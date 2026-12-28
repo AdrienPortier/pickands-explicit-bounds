@@ -109,6 +109,24 @@ If $(G(t))_{t \ge 0}$ is a centered stationary Gaussian process with unit varian
 \end{equation}
 where $\phi$, $\Phi$, and $\bar{\Phi} \triangleq 1 - \Phi$ denote the standard normal density, CDF, and tail. Beyond \eqref{eq:tail}, $\cH_\alpha$ governs overflow asymptotics in Gaussian fluid queues, ruin probabilities \cite{HuslerPiterbarg1999, DebickiMandjes2011}, change-point critical values \cite{Bai2022}, and extremal indices of Brown--Resnick processes \cite{DebickiEngelkeHashorva2017, DebickiHashorva2020}. Any certified enclosure $[L, U]$ for $\cH_\alpha$ places the asymptotic tail prefactor in $[L, U]\,T a^{1/\alpha} u^{2/\alpha}\bar\Phi(u)$ with certified multiplicative uncertainty $U/L$ and no statistical or discretization error, and transfers directly to Piterbarg constants via \eqref{eq:piterbarg-transfer}.
 
+\emph{Values of $\alpha$ in applications.} The index $\alpha$ measures the local regularity of the process, and Table~\ref{tab:applications} gives the ratio $U/L$ for four typical values. By \eqref{eq:tail}, a factor $U/L$ on the probability amounts to an uncertainty of about $u^{-1}\log(U/L)$ on the level $u$ that is exceeded with a given small probability. At all exponents of Table~\ref{tab:known-values} in $[1, 2]$, this uncertainty is at most $0.4/u$. For rough processes, with $\alpha$ near $0.2$, it is about $18.5/u$, and the bounds only control the order of magnitude of $\log\cH_\alpha$. All these statements concern the equivalent as $u \to \infty$. They give no error bound for the probability at a fixed level $u$.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Ratio $U/L$ of the best upper to the best lower bound on $\cH_\alpha$ for typical local regularities. The earlier bounds are those of Section~\ref{subsec:values}.}
+\label{tab:applications}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\alpha$ & Example & Earlier $U/L$ & $U/L$ here \\
+\midrule
+$2$ & processes with mean-square differentiable paths & $1$ (exact) & $1$ (exact) \\
+$1.5$ & fluid queue with fractional Brownian input, $H = 0.75$ \cite{HuslerPiterbarg1999} & $15.6$ & $1.36$ \\
+$1$ & Ornstein--Uhlenbeck process, $r(t) = e^{-|t|}$ & $1$ (exact) & $1$ (exact) \\
+$0.2$ & rough log-volatility, $H$ of order $0.1$ \cite{GatheralJaissonRosenbaum2018} & $6.8 \cdot 10^{8}$ & $1.1 \cdot 10^{8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Known values, earlier bounds, and the gamma conjecture}\label{subsec:values}
 
 Exact values are known only at $\cH_1 = 1$ (Brownian motion) and $\cH_2 = 1/\sqrt{\pi} \approx 0.56419$ ($B_2(t) = t Z_0$). Monte Carlo estimates were reported by Dieker and Yakir \cite{DiekerYakir2014} ($0.7 \le \alpha < 2$, with error bounds unusable below $\alpha = 1$) and Choi \cite{Choi2015}; discretization and truncation bias are difficult to control rigorously (e.g., Choi's estimate $0.9834 \pm 0.0007$ at $\alpha = 1$ lies over $20$ standard errors below $\cH_1 = 1$, and his estimate $0.5718$ at $\alpha = 1.998$ is ruled out by our certified upper bound $0.5668$). The conjectured identity $\cH_\alpha = 1/\Gamma(1/\alpha)$ (which matches $\alpha = 1, 2$ and the first-order slope $-\gamma_{\mathrm{E}}$ at $\alpha = 1$ \cite{DelormeRossoWiese2017}) was disproved for small $\alpha$ by Harper \cite{Harper2017} (with an inexplicit constant $c_{\mathrm{H}}$) and in a left neighborhood of $2$ in \cite{PortierLog2026}.
@@ -145,8 +163,8 @@ $\alpha$ & Exact & Lower & Upper & DY & DY bounds & Choi \\
 
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=\linewidth]{figures/known-values.pdf}
-\caption{Certified bounds (triangles), simulated values, and the former conjecture $1/\Gamma(1/\alpha)$. (a) $1 \le \alpha \le 2$. (b) Detail near $\alpha = 2$: to the right of $\alpha = 1.76$, Theorem~\ref{cor:nonasymp-disproof} proves $\cH_\alpha > 1/\Gamma(1/\alpha)$.}
+\includegraphics[width=\linewidth]{figures/bounds.pdf}
+\caption{Proved bounds on $\cH_\alpha$ (shaded), simulated values of \cite{DiekerYakir2014}, and the two exact values. (a) $1 \le \alpha \le 2$: bounds of this paper, earlier bounds (dotted: $\underline{\cH}_\alpha^{\mathrm{M}}$ and $\min(\overline{\cH}_\alpha^{\mathrm{TC}}, U_{\mathrm{DK},3.1})$), and former conjecture $1/\Gamma(1/\alpha)$, which lies below the lower bound for $\alpha \ge 1.76$ (Theorem~\ref{cor:nonasymp-disproof}). (b) $0 < \alpha \le 2$: the upper bound is $(21.23\,\alpha)^{1/\alpha}$ of \cite{BMNZ2018} for $\alpha < 0.45$ and Proposition~\ref{prop:alpha-le-1} for $0.45 \le \alpha < 1$; the lower bound is Theorem~\ref{thm:lb-hw} for $0.1 \le \alpha < 1$ and Proposition~\ref{prop:lower-all} for $\alpha < 0.1$. Segments join the evaluated points of the bounds of this paper. The ratio of the two bounds grows like $31.24^{(1+o(1))/\alpha}$ as $\alpha \downarrow 0$. The bounds for $\alpha < 1$ do not become exact as $\alpha \uparrow 1$, hence the jump at $\alpha = 1$.}
 \label{fig:comparison-bounds}
 \end{figure}
 
@@ -292,7 +310,7 @@ For $\alpha \in [1, 2]$ and $L > 0$, set $\rho_{\alpha, L} \triangleq \sqrt{2(1 
 \end{enumerate}
 \end{theorem}
 
-For $\alpha \in \ocinterval{0}{1}$, $|h|^\alpha$ is concave and cannot be dominated by $\lambda|h| + \mu h^2$. Pairing subadditivity of $\cH_\alpha(T) - 1$ with Vitale's Wills inequality \cite{Vitale1996} and midpoint-shifted Gaussian concentration improves upon $\overline{\cH}_\alpha^{\mathrm{BMNZ}}$ \cite[Remark~6]{BMNZ2018} on $[0.45, 0.95]$ (Figure~\ref{fig:small-alpha}).
+For $\alpha \in \ocinterval{0}{1}$, $|h|^\alpha$ is concave and cannot be dominated by $\lambda|h| + \mu h^2$. Pairing subadditivity of $\cH_\alpha(T) - 1$ with Vitale's Wills inequality \cite{Vitale1996} and midpoint-shifted Gaussian concentration improves upon $\overline{\cH}_\alpha^{\mathrm{BMNZ}}$ \cite[Remark~6]{BMNZ2018} on $[0.45, 0.95]$ (Figure~\ref{fig:comparison-bounds}(b)).
 
 \begin{proposition}[Upper bounds for {$\alpha\in\ocinterval{0}{1}$}]\label{prop:alpha-le-1}
 With $\mathfrak{m}_\alpha \triangleq \EE[\sup_{t\in[0,1]} B_\alpha(t)]$ and $d_{k,m} \triangleq \max(|\frac{k-1}{m} - \frac12|, |\frac{k}{m} - \frac12|)$ ($1 \le k \le m$), for every $\alpha \in \ocinterval{0}{2}$,
@@ -301,6 +319,28 @@ With $\mathfrak{m}_\alpha \triangleq \EE[\sup_{t\in[0,1]} B_\alpha(t)]$ and $d_{
 \mathfrak{m}_\alpha \le \inf_{m \ge 2}\frac{1}{1 - m^{-\alpha/2}}\inf_{\theta > 0}\frac{1}{\theta}\log\!\left(\sum_{k=1}^m \exp\!\left(\frac{\theta^2 d_{k, m}^\alpha}{2}\right)\right).
 \end{equation}
 \end{proposition}
+
+On the lower side, a union bound on a sparse lattice gives an explicit bound for every $\alpha$, which determines the behavior of the lower curve in Figure~\ref{fig:comparison-bounds}(b) near $\alpha = 0$.
+
+\begin{proposition}[Explicit lower bound for {$\alpha\in\ocinterval{0}{2}$}]\label{prop:lower-all}
+For every $\alpha \in \ocinterval{0}{2}$,
+\begin{equation}\label{eq:lower-all}
+\cH_\alpha \ge \underline{\cH}_\alpha^{0} \triangleq \frac{\sqrt\pi}{4 \cdot 4^{1/\alpha}\,\Gamma\bigl(\frac1\alpha + \frac12\bigr)}, \qquad
+\frac{\underline{\cH}_\alpha^{0}}{\underline{\cH}_\alpha^{\mathrm{M}}} = \frac{\sqrt\pi\,\Gamma\bigl(\frac1\alpha + 1\bigr)}{\Gamma\bigl(\frac1\alpha + \frac12\bigr)} \ge \frac\pi2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $Z \sim \mathcal{N}(0,1)$ and $\delta > 0$. Since $\EE[A_m] = 2\bar\Phi((m\delta)^{\alpha/2}/\sqrt2) = \PP(2Z^2 > (m\delta)^\alpha)$ is decreasing in $m$, Proposition~\ref{prop:telescoping} gives
+\[
+\delta\,\cH_\alpha^\delta \ge 1 - \sum_{m=1}^\infty \EE[A_m] \ge 1 - \frac1\delta\int_0^\infty \PP(2Z^2 > t^\alpha)\dd t = 1 - \frac S\delta,
+\]
+where
+\[
+S \triangleq \EE\bigl[(2Z^2)^{1/\alpha}\bigr] = \frac{4^{1/\alpha}}{\sqrt\pi}\,\Gamma\Bigl(\frac1\alpha + \frac12\Bigr).
+\]
+With $\delta = 2S$ this is $\cH_\alpha \ge \cH_\alpha^\delta \ge 1/(4S)$. The formula for the ratio follows from \eqref{eq:lb-michna}. The function $x \mapsto \Gamma(x+1)/\Gamma(x+\frac12)$ is increasing on $\oointerval{0}{\infty}$, and its value at $x = \frac12$ is $\Gamma(\frac32) = \frac{\sqrt\pi}2$.
+\end{proof}
 
 Finally, filling each lattice cell with an independent Brownian bridge yields a simulable constant that brackets $\cH_\alpha$ with known discretization sign.
 
@@ -327,7 +367,7 @@ which is $O(\delta^{\alpha/2}\sqrt{\log(1/\delta)})$ as $\delta \downarrow 0$ fo
 
 \subsection{Comparison with earlier bounds and organization}\label{subsec:literature}
 
-Table~\ref{tab:comparison-12} compares our certified enclosures with Michna's lower bound \eqref{eq:lb-michna}, the time-change bound of \cite{BisewskiDebickiRolski2022a}, and D\k{e}bicki--Kisowski's product bound \eqref{eq:dk-product} (which uses the same comparator at fixed $\gamma = 1$, losing precision from the finite-horizon product; evaluating $\cH_{W_{\lambda,\mu}}$ exactly via Theorem~\ref{thm:F-formula} and optimizing $\gamma$ removes both losses and recovers the exact $\alpha \uparrow 2$ logarithmic rate). Note that \cite[Theorem~3.2]{DebickiKisowski2008} gives a second estimate near $\alpha = 1$ not listed in the table.
+Table~\ref{tab:comparison-12} and Figure~\ref{fig:comparison-bounds}(a) compare our certified enclosures with Michna's lower bound \eqref{eq:lb-michna}, the time-change bound of \cite{BisewskiDebickiRolski2022a}, and D\k{e}bicki--Kisowski's product bound \eqref{eq:dk-product} (which uses the same comparator at fixed $\gamma = 1$, losing precision from the finite-horizon product; evaluating $\cH_{W_{\lambda,\mu}}$ exactly via Theorem~\ref{thm:F-formula} and optimizing $\gamma$ removes both losses and recovers the exact $\alpha \uparrow 2$ logarithmic rate). Note that \cite[Theorem~3.2]{DebickiKisowski2008} gives a second estimate near $\alpha = 1$ not listed in the table.
 
 \begin{table}[!ht]
 \centering\small
@@ -570,13 +610,6 @@ Since $\rho_{\alpha, L}^2 L^{2-\alpha} = 2(1 - 2^{1-\alpha})$, $v'(t) = t^{\alph
 
 \section{Upper Bounds for \texorpdfstring{$\alpha \in \ocinterval{0}{1}$}{alpha in ]0, 1]}}\label{sec:alpha-le-1}
 
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=.58\linewidth]{figures/small-alpha.pdf}
-\caption{Certified bounds on $\cH_\alpha$ for $\alpha = 0.2, 0.25, \dots, 0.95$ (lower: Theorem~\ref{thm:lb-hw}; upper: Proposition~\ref{prop:alpha-le-1} on $[0.45, 0.95]$ and \cite{BMNZ2018} on $[0.2, 0.4]$), with \cite{DiekerYakir2014} and $1/\Gamma(1/\alpha)$.}
-\label{fig:small-alpha}
-\end{figure}
-
 \begin{proof}[Proof of Proposition~\ref{prop:alpha-le-1}]
 \emph{First inequality.} For $T_1, T_2 > 0$, $\max(M(T_1), e^{X_\alpha(T_1)}\widetilde{M}(T_2)) \le M(T_1) + e^{X_\alpha(T_1)}(\widetilde{M}(T_2) - 1)$ and tilting at $T_1$ (as in \eqref{eq:tilt-shift-invariance}) show subadditivity of $T \mapsto \cH_\alpha(T) - 1$, whence $\cH_\alpha = \inf_{T>0}(\cH_\alpha(T) - 1)/T$. Vitale's Wills inequality \cite[Theorem~1]{Vitale1996} and self-similarity give $\cH_\alpha(T) \le \exp(\sqrt2\,\mathfrak{m}_\alpha T^{\alpha/2})$; setting $x = \sqrt2\,\mathfrak{m}_\alpha T^{\alpha/2}$ yields the first bound in \eqref{eq:ub-vitale-sub}.
 
@@ -635,12 +668,12 @@ $\alpha$ & $\delta$ & $n$ & Lower & s.e. & Upper & s.e. \\
 \section{Further Bounds and Probabilistic Consequences}\label{sec:consequences}
 
 \paragraph{Univariate lattice comparison.}
-With $u \triangleq \delta^\alpha$ and $\alpha \in [1, 2]$, Proposition~\ref{prop:monotone} ($\Lambda(1, u) \le \Lambda(\alpha, u) \le \Lambda(2, u)$) and the exact discrete formulas at $\alpha = 1, 2$ \cite[Proposition~2.2]{BisewskiJasnovidov2025} yield
+The upper bound below holds for every $\alpha\in\ocinterval02$ and $\delta>0$, since $\EE[\sup_{m\ge1}A_m]\ge\EE[A_1]$ in Proposition~\ref{prop:telescoping}. With $u \triangleq \delta^\alpha$ and $\alpha \in [1, 2]$, Proposition~\ref{prop:monotone} ($\Lambda(1, u) \le \Lambda(\alpha, u)$) and the exact discrete formula at $\alpha = 1$ \cite[Proposition~2.2]{BisewskiJasnovidov2025} yield
 \begin{equation}\label{eq:lattice-bounds}
 \frac{1}{\delta}\exp\!\left(-2\sum_{k=1}^{\infty}\frac{\bar\Phi(\sqrt{ku/2})}{k}\right)
 \le \cH_\alpha^\delta \le \frac{2\Phi(\sqrt{u/2}) - 1}{\delta},
 \end{equation}
-where the tail omitted after $K$ terms is at most $p^{K+1}/(2(K+1)(1-p))$ ($p = e^{-u/4}$).
+where the tail omitted after $K$ terms is at most $p^{K+1}/(2(K+1)(1-p))$ ($p = e^{-u/4}$). As $\alpha\uparrow2$, the upper bound is attained up to an error $O\bigl(\varepsilon e^{-\delta^\alpha/(16\varepsilon)}\bigr)$, where $\varepsilon=2-\alpha$, for all $\delta\ge\sqrt\varepsilon$ \cite{PortierLog2026}.
 
 \paragraph{Sharpened Airy expansion as $\alpha \uparrow 2$.}
 \begin{proposition}\label{prop:airy-log-refinement}
@@ -670,6 +703,9 @@ Parameters are chosen numerically, then evaluated at fixed decimal inputs in out
 
 \paragraph{Funding.}
 This work received no external funding.
+
+\paragraph{Use of AI tools.}
+Claude Opus~5.6 (Anthropic) assisted in the preparation of this work, including the proofs, the programs and the text. The author assumes responsibility for all content.
 
 \begin{thebibliography}{99}
 
@@ -717,6 +753,9 @@ Delorme, M., Rosso, A., and Wiese, K.~J. (2017). Pickands' constant at first ord
 
 \bibitem{DiekerYakir2014}
 Dieker, A.~B. and Yakir, B. (2014). On asymptotic constants in the theory of extremes for Gaussian processes. \emph{Bernoulli}, 20(3), 1600--1619.
+
+\bibitem{GatheralJaissonRosenbaum2018}
+Gatheral, J., Jaisson, T., and Rosenbaum, M. (2018). Volatility is rough. \emph{Quantitative Finance}, 18(6), 933--949.
 
 \bibitem{Groeneboom1989}
 Groeneboom, P. (1989). Brownian motion with a parabolic drift and Airy functions. \emph{Probability Theory and Related Fields}, 81(1), 79--109.

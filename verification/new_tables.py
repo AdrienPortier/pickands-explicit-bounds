@@ -1,6 +1,6 @@
 """Tables and figures of the paper built from the certified bounds and from the simulations.
 
-Reads known-values.csv, bounds.csv, new-lower.csv, new-upper.csv, interval-certificates.csv, bridge.csv, bridge-mesh.csv.
+Reads bounds.csv, new-lower.csv, new-upper.csv, interval-certificates.csv, bridge.csv, bridge-mesh.csv.
 """
 import csv
 import sys
@@ -81,52 +81,6 @@ def rows_simulation():
     (PAPER / "tables" / "simulation-rows.tex").write_text("\n".join(out) + "\n\\bottomrule\n", encoding="utf-8")
 
 
-def figure_known():
-    k = read("known-values.csv")
-    val = lambda s: float(s) if s else np.nan
-    a, L, U, D, _, _ = np.array([[val(x) for x in r] for r in k[1:]]).T
-    for i, x in enumerate(a):
-        L[i] = max(L[i], float(low.get(f"{x:.3f}", 0)))
-        U[i] = min(U[i], float(upp.get(f"{x:.3f}", 1e9)))
-    blue, orange = "#1f5fa8", "#c8590b"
-
-    def draw(ax, x, s, ms=4):
-        ax.plot(a[s], U[s], "v-", color=blue, ms=ms, lw=.5, label="proved upper bound")
-        ax.plot(a[s], L[s], "^-", color=blue, ms=ms, lw=.5, mfc="w", label="proved lower bound")
-        ax.plot(x, 1 / gamma(1 / x), color=orange, lw=1.5, ls=(0, (5, 2)), label=r"$1/\Gamma(1/\alpha)$")
-        ax.plot(a[s], D[s], "o", color="k", ms=2.6, label="simulation (Dieker and Yakir)")
-        ax.grid(color=".93")
-        ax.set_axisbelow(True)
-        ax.set_xlabel(r"$\alpha$")
-
-    fig, (p, q) = plt.subplots(1, 2, figsize=(7.2, 3.6), layout="constrained")
-    draw(p, np.linspace(1, 2, 300), a >= 1)
-    draw(q, np.linspace(1.72, 2, 200), a >= 1.7)
-    for z in (p, q):
-        z.plot([1, 2], [1, np.pi ** -.5], "D", color="k", mfc="w", ms=5, label="exact value")
-        z.axvline(1.76, color=".45", lw=.9, ls=":")
-    p.set(xlim=(.97, 2.03), ylim=(.5, 1.09), ylabel=r"$\mathcal{H}_\alpha$")
-    q.set(xlim=(1.735, 2.01), ylim=(.55, .75))
-    p.text(1.75, 1.05, "1.76", ha="right", fontsize=8.5)
-    q.text(1.765, .557, "1.76", fontsize=8.5)
-    p.set_title("(a)", fontsize=9.5)
-    q.set_title("(b)", fontsize=9.5)
-    fig.legend(*p.get_legend_handles_labels(), loc="outside lower center", ncols=3, frameon=False, fontsize=8.8)
-    fig.savefig(PAPER / "figures" / "known-values.pdf")
-    plt.close(fig)
-
-    fig, p = plt.subplots(figsize=(4.6, 3.2), layout="constrained")
-    draw(p, np.linspace(.2, 1, 200), a < 1)
-    p.set(yscale="log", ylabel=r"$\mathcal{H}_\alpha$ (log scale)")
-    p.plot([1], [1], "D", color="k", mfc="w", ms=5, label="exact value")
-    p.legend(frameon=False, fontsize=7.8)
-    fig.savefig(PAPER / "figures" / "small-alpha.pdf")
-    plt.close(fig)
-    keep = (a > 1) & (a < 2)
-    ratio = U[keep] / L[keep]
-    print("max ratio on ]1,2[:", ratio.max(), "at", a[keep][ratio.argmax()])
-
-
 def closed_form(alpha, a):
     d = (2 * a * a) ** (1 / alpha)
     k = np.arange(1, 4000.)
@@ -194,5 +148,5 @@ def figure_bridge():
 
 
 if __name__ == "__main__":
-    rows_known(); rows_bounds(); rows_intervals(); figure_known(); figure_margin()
+    rows_known(); rows_bounds(); rows_intervals(); figure_margin()
     rows_simulation(); figure_bridge()
