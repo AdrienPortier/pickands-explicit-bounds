@@ -1,10 +1,12 @@
 # Explicit Non-Asymptotic Two-Sided Bounds for Pickands' Constants via Gaussian Comparison, Parabolic Airy Suprema, and Hunter–Worsley Inequalities
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/pickands-explicit-bounds.pdf)
-[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09837-4b2e83.svg)](https://hexagonmath.org/2612.09837v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09837v1-0d7a72.svg)](https://hexagonmath.org/2612.09837v1)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 The Pickands constant
 
@@ -68,7 +70,7 @@ is the exact leading coefficient in the high-level excursion probability $`\math
 
 > Figure 3 of the manuscript. (a) One path of the process interpolated by Brownian bridges between the grid values (dots). (b) Simulated values of the lower side (grid) and of the upper side (interpolation) as functions of the mesh, for $`\alpha=1.5`$ and $`\alpha=1.9`$. The shaded regions contain the constant up to the simulation error.
 
-## Reproduce the checks
+## Reproduce the results
 
 See the [verification guide](verification/README.md) for the full list of scripts and data files.
 
@@ -86,18 +88,22 @@ python new_tables.py              # tables and Figures 2 and 3
 python plot_bounds.py             # Figure 1
 ```
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf pickands-explicit-bounds.tex
 ```
 
-## Companion repositories
+## Related papers
 
 - [pickands-logarithmic-asymptotics](https://github.com/AdrienPortier/pickands-logarithmic-asymptotics): exact logarithmic asymptotics as $`\alpha\uparrow 2`$ ([Hexagon](https://hexagonmath.org/2612.09830v1)).
 - [pickands-small-alpha-asymptotics](https://github.com/AdrienPortier/pickands-small-alpha-asymptotics): exact logarithmic asymptotics as $`\alpha\downarrow0`$ ([Hexagon](https://hexagonmath.org/2612.09840v1)).
 - [pickands-nonexistence](https://github.com/AdrienPortier/pickands-nonexistence): nonexistence of closed-form formulas ([Hexagon](https://hexagonmath.org/2612.09844v1)).
+
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood all parts of the paper. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
 
 ## Citation
 
@@ -106,7 +112,11 @@ latexmk -pdf pickands-explicit-bounds.tex
   title  = {Explicit Non-Asymptotic Two-Sided Bounds for {P}ickands' Constants via {G}aussian Comparison, Parabolic {A}iry Suprema, and {H}unter--{W}orsley Inequalities},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint, Hexagon 2612.09837},
+  note   = {Preprint, Hexagon 2612.09837v1},
   url    = {https://hexagonmath.org/2612.09837v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
